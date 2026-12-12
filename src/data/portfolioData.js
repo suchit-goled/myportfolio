@@ -8,7 +8,7 @@ export const portfolioData = {
     heroTitle: "SUCHIT GOLED",
     heroSubtitle: "FULL-STACK DEVELOPER · ECE ENGINEER · AI & IoT ENTHUSIAST",
     heroDescription:
-      "An engineer driven by curiosity, building software, intelligent systems and real-world technology solutions."
+      "ECE graduate and Web Development Intern at DIGIKIT, Bengaluru, working with Next.js, TypeScript, NestJS, Go and Frappe to build web applications and business workflows."
   },
 
   personal: {
@@ -19,9 +19,9 @@ export const portfolioData = {
     phone: "+91 7676716597",
     github: "https://github.com/suchit-goled",
     linkedin: "https://www.linkedin.com/in/suchit-goled-09a933339",
-    resume: "/Suchit_Resume1%20(1).pdf",
+    resume: "/Suchit_Goled_Resume.pdf",
     avatar: "/Suchit.jpeg",
-    bio: "Electronics and Communication Engineering student at Acharya Institute of Technology, Bangalore. Passionate about bridging hardware and software — building scalable web applications with the MERN stack, designing real-time embedded IoT systems, and implementing intelligent AI workflows.",
+    bio: "Electronics and Communication Engineering graduate from Acharya Institute of Technology, Bengaluru, and Web Development Intern at DIGIKIT. Building web interfaces, REST APIs, role-based access, database integrations and business workflows, alongside personal AI and IoT projects.",
     availability: "Available for Full-time Roles & Internships",
     stats: [
       { label: "Major Projects", value: "5+", desc: "Full Stack, IoT & AI Systems" },
@@ -135,12 +135,12 @@ export const portfolioData = {
     {
       id: "moment-internship",
       category: "INTERNSHIP",
-      title: "Full Stack Development",
-      description: "4-month internship at Prinston Smart Engineers, building ElectroMart (MERN).",
+      title: "Web Development at DIGIKIT",
+      description: "Oct 2026 – Present · On-site in Bengaluru. Web development, APIs and business workflows.",
       badge: "INTERNSHIP",
       icon: "briefcase",
       accent: "gold",
-      link: "/project/electronova"
+      link: "#full-story"
     },
     {
       id: "moment-academic",
@@ -199,7 +199,7 @@ export const portfolioData = {
       theme: "purple",
       visual: "code",
       projectId: "electronova",
-      features: ["ElectroMart Platform", "JWT Secure Auth", "Admin Dashboard", "Responsive Layouts"]
+      features: ["ElectroNova Platform", "JWT Secure Auth", "Admin Dashboard", "Responsive Layouts"]
     },
     {
       season: "S04",
@@ -431,15 +431,15 @@ export const portfolioData = {
       id: "electronova",
       episode: "S01 E05",
       series: "SUCHIT ORIGINALS",
-      title: "ELECTROMART / ELECTRONOVA",
-      shortTitle: "ElectroMart",
+      title: "ELECTRONOVA",
+      shortTitle: "ElectroNova",
       subtitle: "Full-Stack Electronics E-Commerce & Administrative Hub",
       category: "Full Stack MERN",
       badges: ["Full Stack", "MERN", "React", "Node.js"],
       tagline:
         "Full-stack electronics shopping platform with dynamic product catalog, cart management, and administrative portal.",
       description:
-        "Electronova (ElectroMart) is an end-to-end full-stack e-commerce web application tailored for consumer electronics. Built with MongoDB, Express.js, React.js, and Node.js (MERN), it features dynamic inventory management, granular category filters, shopping cart synchronization, and an administrative control panel for real-time order and product updates.",
+        "ElectroNova is an end-to-end full-stack e-commerce web application tailored for consumer electronics. Built with MongoDB, Express.js, React.js, and Node.js (MERN), it features dynamic inventory management, granular category filters, shopping cart synchronization, and an administrative control panel for real-time order and product updates.",
       featured: true,
       hasDetailsPage: true,
       github: "https://github.com/suchit-goled/Project",
@@ -486,6 +486,8 @@ export const portfolioData = {
         title: "Frontend Development",
         description: "Responsive, high-performance, and accessible web interfaces",
         items: [
+          { name: "Next.js", level: "Hands-on", icon: "FaReact", desc: "Web application development" },
+          { name: "TypeScript", level: "Hands-on", icon: "SiJavascript", desc: "Typed frontend and backend development" },
           { name: "React.js", level: "Advanced", icon: "FaReact", desc: "Hooks, SPA routing & component architecture" },
           { name: "JavaScript (ES6+)", level: "Advanced", icon: "SiJavascript", desc: "Async/await, closures, modern syntax" },
           { name: "HTML5 & CSS3", level: "Expert", icon: "SiHtml5", desc: "Semantic markup, modern grid & flexbox" },
@@ -498,6 +500,10 @@ export const portfolioData = {
         title: "Backend Development & APIs",
         description: "Scalable server architectures and microservices",
         items: [
+          { name: "NestJS", level: "Hands-on", icon: "FaNodeJs", desc: "Modular backend APIs" },
+          { name: "Go", level: "Hands-on", icon: "FaNodeJs", desc: "Backend services" },
+          { name: "Python", level: "Hands-on", icon: "FaPython", desc: "Business logic and workflow customization" },
+          { name: "Frappe & ERPNext", level: "Hands-on", icon: "FaNodeJs", desc: "Business applications and workflow automation" },
           { name: "Node.js", level: "Advanced", icon: "FaNodeJs", desc: "Event-driven runtime & asynchronous pipelines" },
           { name: "Express.js", level: "Advanced", icon: "SiExpress", desc: "RESTful API routes, middleware & auth" },
           { name: "Flask", level: "Intermediate", icon: "SiFlask", desc: "Python lightweight web microservices" },
@@ -509,6 +515,8 @@ export const portfolioData = {
         title: "Databases & Storage",
         description: "Data modeling, schema design, and query optimization",
         items: [
+          { name: "PostgreSQL", level: "Hands-on", icon: "FaDatabase", desc: "Relational database integration" },
+          { name: "Redis", level: "Hands-on", icon: "FaDatabase", desc: "In-memory data storage" },
           { name: "MongoDB", level: "Advanced", icon: "SiMongodb", desc: "Document schemas, aggregations & indexing" },
           { name: "SQLite & SQL", level: "Intermediate", icon: "SiMysql", desc: "Relational queries, JOINs & normalization" }
         ]
@@ -551,6 +559,20 @@ export const portfolioData = {
   },
 
   experience: [
+    {
+      role: "Web Development Intern",
+      organization: "DIGIKIT",
+      period: "Oct 2026 – Present",
+      location: "Bengaluru, India · On-site",
+      type: "Internship",
+      highlights: [
+        "Develop web interfaces and dashboards using Next.js, React, TypeScript and Tailwind CSS.",
+        "Work on backend APIs and database integrations using NestJS, Go, PostgreSQL and Redis.",
+        "Implement authentication, role-based access and frontend-to-backend integration.",
+        "Customize business workflows using Python, Frappe and ERPNext."
+      ],
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "NestJS", "Go", "PostgreSQL", "Redis", "Python", "Frappe", "ERPNext"]
+    },
     {
       role: "Full Stack Web Development Intern",
       organization: "Prinston Smart Engineers",

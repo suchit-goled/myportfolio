@@ -57,7 +57,7 @@ describe('SUCHIT ORIGINALS Netflix-Inspired Portfolio Tests', () => {
     const resumeLinks = screen.getAllByRole('link', { name: /resume/i });
     expect(resumeLinks.length).toBeGreaterThan(0);
     resumeLinks.forEach((link) => {
-      expect(link.getAttribute('href')).toMatch(/Suchit_Resume1/i);
+      expect(link.getAttribute('href')).toMatch(/Suchit_Goled_Resume\.pdf$/i);
     });
   });
 
