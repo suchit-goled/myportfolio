@@ -123,7 +123,7 @@ export default function Footer() {
                 <Link to="/project/product-catalog">S01 E04 · Product Catalog AI</Link>
               </li>
               <li>
-                <Link to="/project/electronova">S01 E05 · ElectroMart MERN</Link>
+                <Link to="/project/electronova">S01 E05 · ElectroNova MERN</Link>
               </li>
               <li>
                 <Link to="/certificates">Verified Certifications</Link>
