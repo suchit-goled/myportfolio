@@ -170,7 +170,7 @@ export const portfolioData = {
       title: "THE AI BUILDER",
       subtitle: "Autonomous Agents & Machine Intelligence",
       description:
-        "Building intelligent workflows using LangGraph state machines, OpenCV computer vision pipelines, and LLM prompt engineering for automated systems.",
+        "Building reviewable AI workflows using LangGraph, Python image processing and structured LLM prompts.",
       tags: ["AI", "ML", "Python", "Flask"],
       theme: "red",
       visual: "brain",
@@ -335,38 +335,38 @@ export const portfolioData = {
       series: "SUCHIT ORIGINALS",
       title: "PHARMACEUTICAL CRM",
       shortTitle: "Pharma CRM",
-      subtitle: "Agentic Healthcare Workflow & LangGraph Automation",
+      subtitle: "AI-Assisted Visit Logging & Role-Based Workflows",
       category: "AI & Full Stack",
       badges: ["AI/ML", "LangGraph", "Python", "Full Stack"],
       tagline:
         "Agentic customer relationship management application for pharmaceutical pipelines built with LangGraph, Python, and React.",
       description:
-        "An intelligent pharmaceutical CRM platform that orchestrates autonomous AI workflows using LangGraph and Python. Designed to manage healthcare provider relations, track prescription dynamics, and automate regulatory interaction logs with agentic memory and structured conversation states.",
+        "React and TypeScript CRM with a FastAPI backend, SQLAlchemy persistence, role-based workflows, and a sequential LangGraph pipeline for structuring representative visit notes. AI results require human review.",
       featured: true,
       hasDetailsPage: true,
       github: "https://github.com/suchit-goled/Pharmaceutical-CRM",
-      demoUrl: "https://github.com/suchit-goled/Pharmaceutical-CRM",
+      demoUrl: "https://pharmaceutical-crm-omega.vercel.app",
       hudData: {
-        woundStatus: "Agents Active: 4",
-        healingPercentage: 92,
+        woundStatus: "Workflow: Sequential",
+        healingPercentage: 0,
         temperature: "Graph: Stable",
-        phLevel: "Compliance: 100%",
+        phLevel: "Review: Required",
         status: "Online",
-        trend: "Low Latency"
+        trend: "Demo Data"
       },
       tabs: {
         overview:
-          "An agentic workflow platform built for pharmaceutical field representatives and compliance officers. It automates prescription tracking, interaction logging, and clinical guideline checks using LangGraph state machines.",
+          "A demonstration CRM for representative visit logging and synthetic healthcare workflows, including patient, doctor, pharmacist and administration views.",
         problem:
-          "Pharmaceutical representatives face strict compliance regulations and manual data entry overhead. Traditional CRMs lack conversational intelligence, automatic transcription auditing, and dynamic workflow branching.",
+          "Representatives need a structured way to record visits, track follow-ups and review notes without repeatedly entering the same details.",
         solution:
-          "Constructed a stateful multi-agent system where specialized LLM nodes validate medical claims against regulatory guidelines, schedule representative calls, and update physician profiles without human data-entry latency.",
+          "A React form and FastAPI API integrate structured AI extraction, reviewable suggestions and role-gated records. When the AI provider is unavailable, deterministic rules produce a draft.",
         architecture:
-          "React frontend communication layer + FastAPI / Python backend + LangGraph cyclical graph orchestrator + SQLite/PostgreSQL persistent state checkpointer.",
+          "React/TypeScript + FastAPI + SQLAlchemy (PostgreSQL or SQLite) + a sequential LangGraph pipeline. Persistent graph checkpointing and autonomous scheduling are not implemented.",
         myRole:
-          "Designed state machine schemas, wrote custom LangGraph node functions, created physician profile interface in React, and tested automated compliance guardrails.",
+          "Built the React interfaces, FastAPI endpoints, data models, role workflows and LangGraph node integration.",
         results:
-          "Eliminated manual logging friction by over 60%, delivering automated structured meeting summaries with zero compliance violation warnings in trial simulations."
+          "Implemented note-to-record drafts, interaction history, role workflows and synthetic extraction regression examples. No measured productivity improvement or clinical accuracy is claimed."
       },
       techStackChips: [
         { name: "LangGraph", icon: "FaBrain", role: "Agentic Orchestration" },
@@ -385,44 +385,44 @@ export const portfolioData = {
       shortTitle: "Catalog Generator",
       subtitle: "Automated Visual Attribute Extraction & Prompt Workflows",
       category: "AI & Computer Vision",
-      badges: ["AI/ML", "OpenCV", "Prompt Engineering", "Retail"],
+      badges: ["AI/ML", "Pillow", "Prompt Engineering", "Retail"],
       tagline:
-        "AI-driven automated catalog generation system extracting product attributes via OpenCV and structured prompt workflows.",
+        "Flask catalog studio that creates editable product drafts from images or text and exports PDF, CSV and JSON.",
       description:
-        "Developed during Promptathon by IVIS Labs, this system automates the creation of comprehensive e-commerce product catalogs from raw images. By combining OpenCV computer vision algorithms for feature localization with tuned LLM prompt engineering, it extracts visual attributes and generates structured product specifications, titles, and SEO-friendly copy.",
+        "Product catalog application using Flask, SQLite, Pillow image validation and optional Groq or Gemini generation. Users review generated attributes before saving or exporting them.",
       featured: true,
       hasDetailsPage: true,
       github: "https://github.com/suchit-goled/Product-Management",
-      demoUrl: "https://github.com/suchit-goled/Product-Management",
+      demoUrl: "https://product-management-ochre-eight.vercel.app",
       hudData: {
         woundStatus: "Extraction: Complete",
-        healingPercentage: 88,
-        temperature: "Inference: 140ms",
-        phLevel: "Accuracy: 94%",
+        healingPercentage: 0,
+        temperature: "Inference: Provider-dependent",
+        phLevel: "Accuracy: Not benchmarked",
         status: "Ready",
-        trend: "Batch Optimized"
+        trend: "Review Draft"
       },
       tabs: {
         overview:
-          "An automated e-commerce cataloging pipeline that ingests unlabelled product images, segments key visual features with OpenCV, and invokes structured prompt templates to output verified e-commerce listing specifications.",
+          "Upload a product image or enter a brief, review an editable catalog draft, save it and export PDF, CSV or JSON.",
         problem:
           "Manual product cataloging for high-volume retail merchants requires tedious manual measurement, colour tagging, and copy writing, introducing human error and prolonged time-to-market.",
         solution:
-          "Formulated a dual-stage vision-prompt pipeline: OpenCV preprocesses and crops high-resolution product images, identifying boundaries and dominant colors; prompt templates then structure attributes into clean JSON schemas for instant database ingestion.",
+          "Pillow validates and normalizes uploaded images. Server-side provider integrations generate editable catalog fields, with a local draft fallback when no provider is available.",
         architecture:
-          "OpenCV image preprocessing pipeline + Python Flask REST API + Structured LLM Prompt Orchestration + Dynamic schema validator.",
+          "Flask + SQLite + Pillow + optional Groq/Gemini APIs + ReportLab exports. Serverless temporary storage is suitable only for a disposable demo.",
         myRole:
-          "Developed image processing modules, designed few-shot prompt templates, and integrated the Flask API for batch processing during Promptathon 2025.",
+          "Built catalog ingestion, editable drafts, persistence, export generation and frontend integration.",
         results:
-          "Reduced merchant catalog listing turnaround by over 70%, successfully processing multi-category items with 94% attribute accuracy."
+          "Implemented image/text-to-draft workflows and multi-format exports. No measured extraction accuracy, latency or turnaround reduction is claimed."
       },
       techStackChips: [
         { name: "Python", icon: "FaPython", role: "Core Language" },
-        { name: "OpenCV", icon: "SiOpencv", role: "Computer Vision" },
+        { name: "Pillow", icon: "FaPython", role: "Computer Vision" },
         { name: "Prompt Eng", icon: "FaLightbulb", role: "LLM Pipeline" },
         { name: "Flask", icon: "SiFlask", role: "REST Microservice" }
       ],
-      technologies: ["Python", "OpenCV", "Prompt Engineering", "Image Processing", "REST API", "AI"],
+      technologies: ["Python", "Pillow", "Prompt Engineering", "Image Processing", "REST API", "AI"],
       images: [
         { src: "/Hackathon_Certificate.jpeg", title: "Promptathon IVIS Labs Certificate" }
       ]
@@ -443,13 +443,13 @@ export const portfolioData = {
       featured: true,
       hasDetailsPage: true,
       github: "https://github.com/suchit-goled/Project",
-      demoUrl: "https://github.com/suchit-goled/Project",
+      demoUrl: "https://project-omega-lime-77.vercel.app",
       hudData: {
         woundStatus: "Database: Connected",
         healingPercentage: 100,
         temperature: "API: 200 OK",
         phLevel: "Auth: JWT Valid",
-        status: "Production",
+        status: "Demo",
         trend: "Full CRUD"
       },
       tabs: {
@@ -464,7 +464,7 @@ export const portfolioData = {
         myRole:
           "Built full application stack: front-end UI state, shopping cart actions, backend CRUD routing, and administrative product inventory management.",
         results:
-          "Successfully implemented end-to-end purchasing flows, responsive product catalogs, and zero-latency client cart updates."
+          "Successfully implemented end-to-end purchasing flows, responsive product catalogs, and immediate local cart feedback followed by server synchronization."
       },
       techStackChips: [
         { name: "React.js", icon: "FaReact", role: "Frontend UI" },
