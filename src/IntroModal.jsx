@@ -18,8 +18,8 @@ export default function IntroModal({ isOpen, onClose }) {
     },
     {
       title: "02. FULL-STACK DEVELOPMENT",
-      tagline: "4-Month Internship at Prinston Smart Engineers",
-      text: "Engineering scalable web applications with React.js, Node.js, Express, and MongoDB. Architect of ElectroMart — a complete electronics e-commerce platform with JWT auth and dynamic inventory.",
+      tagline: "Web Development Intern at DIGIKIT · Oct 2026 – Present",
+      text: "Working on-site in Bengaluru with Next.js, React, TypeScript, Tailwind CSS, NestJS, Go, PostgreSQL, Redis, Python, Frappe and ERPNext. Developing dashboards, APIs, authentication, role-based access and business workflows.",
       badge: "MERN STACK",
       icon: "💻"
     },

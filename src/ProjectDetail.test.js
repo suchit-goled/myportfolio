@@ -22,7 +22,7 @@ describe('Project Detail Page Tests', () => {
         <ProjectDetail explicitId="electronova" />
       </BrowserRouter>
     );
-    expect(screen.getByRole('heading', { level: 1, name: /electromart/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /electronova/i })).toBeInTheDocument();
     expect(screen.getByText(/full-stack electronics e-commerce/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /website glimpse & live deployment/i })).toBeInTheDocument();
     const visitLink = screen.getByRole('link', { name: /visit live website/i });

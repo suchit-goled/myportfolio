@@ -31,8 +31,8 @@ function About() {
           <div>
             <h3>Electronics Engineer with a Software Builder Mindset</h3>
             <p>
-              I am an <strong>Electronics and Communication Engineering</strong> student at{" "}
-              <strong>Acharya Institute of Technology, Bangalore</strong> (Class of 2026). My technical journey
+              I am an <strong>Electronics and Communication Engineering</strong> graduate from{" "}
+              <strong>Acharya Institute of Technology, Bangalore</strong> (Class of 2026). I currently work on-site as a Web Development Intern at DIGIKIT in Bengaluru. My technical journey
               sits at the intersection of embedded hardware engineering, full-stack web applications, and artificial intelligence.
             </p>
             <p>

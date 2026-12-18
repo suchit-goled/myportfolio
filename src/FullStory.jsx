@@ -16,6 +16,17 @@ export default function FullStory() {
 
   const timelineEvents = [
     {
+      id: "event-digikit",
+      year: portfolioData.experience[0].period,
+      type: "Current Internship",
+      icon: <FaBriefcase className="timeline-icon blue" />,
+      title: portfolioData.experience[0].role,
+      institution: portfolioData.experience[0].organization,
+      location: portfolioData.experience[0].location,
+      description: portfolioData.experience[0].highlights.join(" "),
+      badge: "CURRENT INTERNSHIP"
+    },
+    {
       id: "event-paper",
       year: "2026",
       type: "Research Paper Acceptance",
@@ -37,7 +48,7 @@ export default function FullStory() {
       institution: "Prinston Smart Engineers",
       location: "Bangalore, India",
       description:
-        "Architected and deployed responsive frontend user interfaces and scalable backend services with React.js, Node.js, Express, and MongoDB. Built ElectroMart e-commerce with JWT auth and dynamic catalog.",
+        "Architected and deployed responsive frontend user interfaces and scalable backend services with React.js, Node.js, Express, and MongoDB. Built ElectroNova e-commerce with JWT auth and dynamic catalog.",
       badge: "FULL STACK INTERN",
       projectLink: "/project/electronova"
     },
