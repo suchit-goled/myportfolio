@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaPlay, FaGithub, FaInfoCircle } from "react-icons/fa";
+import { FaPlay, FaGithub, FaInfoCircle, FaExternalLinkAlt, FaGlobe } from "react-icons/fa";
 import { portfolioData } from "./data/portfolioData";
 
 export default function Projects() {
@@ -83,8 +83,12 @@ export default function Projects() {
                 <span className="poster-category-tag">{project.category}</span>
               </div>
 
-              {/* Poster Visual Backdrop */}
-              <div className="poster-artwork-area">
+              {/* Poster Visual Backdrop (Clickable to open project glimpses) */}
+              <Link
+                to={`/project/${project.id}`}
+                className="poster-artwork-area poster-artwork-link"
+                aria-label={`Open ${project.title} glimpses and details`}
+              >
                 {project.images && project.images.length > 0 ? (
                   <img
                     src={process.env.PUBLIC_URL + project.images[0].src}
@@ -95,8 +99,14 @@ export default function Projects() {
                 ) : (
                   <div className="poster-circuit-pattern" aria-hidden="true" />
                 )}
+                {project.isVercelPublished && (
+                  <span className="poster-vercel-badge">
+                    <FaGlobe className="vercel-badge-icon" />
+                    <span>{project.vercelLabel || "Live on Vercel"}</span>
+                  </span>
+                )}
                 <div className="poster-gradient-blend" />
-              </div>
+              </Link>
 
               {/* Card Meta Content */}
               <div className="poster-content-box">
@@ -121,8 +131,21 @@ export default function Projects() {
                     className="netflix-btn-red poster-play-btn"
                   >
                     <FaPlay className="action-icon" />
-                    <span>Watch Case Study</span>
+                    <span>{project.isVercelPublished ? "Glimpses & Case Study" : "Watch Case Study"}</span>
                   </Link>
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="poster-circle-btn poster-live-btn"
+                      title={`Visit Live Website (${project.liveUrl})`}
+                      aria-label={`Visit ${project.shortTitle} Live Website`}
+                    >
+                      <FaExternalLinkAlt />
+                    </a>
+                  )}
 
                   {project.github && (
                     <a

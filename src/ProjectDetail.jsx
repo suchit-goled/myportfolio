@@ -17,7 +17,14 @@ import {
   FaBrain,
   FaSmog,
   FaMapMarkerAlt,
-  FaLightbulb
+  FaLightbulb,
+  FaGlobe,
+  FaLock,
+  FaCopy,
+  FaCheck,
+  FaChevronLeft,
+  FaChevronRight,
+  FaExpand
 } from "react-icons/fa";
 import {
   SiTensorflow,
@@ -40,14 +47,39 @@ export default function ProjectDetail({ explicitId }) {
   const [activeTab, setActiveTab] = useState("overview");
   const [demoModalOpen, setDemoModalOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [activePreviewIdx, setActivePreviewIdx] = useState(0);
+  const [copiedUrl, setCopiedUrl] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+    setActivePreviewIdx(0);
+    setCopiedUrl(false);
   }, [activeId]);
 
   const project =
     portfolioData.projects.find((p) => p.id === activeId) ||
     portfolioData.projects[0];
+
+  const glimpses = project.images || [];
+  const safePreviewIdx = glimpses.length > 0 ? activePreviewIdx % glimpses.length : 0;
+  const activeGlimpse = glimpses[safePreviewIdx] || null;
+
+  const handleCopyLiveUrl = () => {
+    if (!project.liveUrl || !navigator.clipboard) return;
+    navigator.clipboard.writeText(project.liveUrl);
+    setCopiedUrl(true);
+    setTimeout(() => setCopiedUrl(false), 2500);
+  };
+
+  const handlePrevGlimpse = () => {
+    if (glimpses.length <= 1) return;
+    setActivePreviewIdx((prev) => (prev - 1 + glimpses.length) % glimpses.length);
+  };
+
+  const handleNextGlimpse = () => {
+    if (glimpses.length <= 1) return;
+    setActivePreviewIdx((prev) => (prev + 1) % glimpses.length);
+  };
 
   const getTechIcon = (name) => {
     switch (name) {
@@ -145,13 +177,26 @@ export default function ProjectDetail({ explicitId }) {
 
             {/* Action Buttons matching reference image */}
             <div className="detail-actions-row">
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="netflix-btn-red detail-cta-btn"
+                >
+                  <FaGlobe className="btn-icon" />
+                  <span>Visit Live Website</span>
+                  <FaExternalLinkAlt className="btn-icon-sm" />
+                </a>
+              ) : null}
+
               <button
                 type="button"
-                className="netflix-btn-red detail-cta-btn"
+                className={`${project.liveUrl ? "netflix-btn-dark" : "netflix-btn-red"} detail-cta-btn`}
                 onClick={() => setDemoModalOpen(true)}
               >
                 <FaPlay className="btn-icon" />
-                <span>Watch Demo</span>
+                <span>{project.liveUrl ? "Watch Demo" : "Watch Demo"}</span>
               </button>
 
               {project.github && (
@@ -163,18 +208,6 @@ export default function ProjectDetail({ explicitId }) {
                 >
                   <FaGithub className="btn-icon" />
                   <span>View Code</span>
-                </a>
-              )}
-
-              {project.demoUrl && (
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="netflix-btn-dark detail-cta-btn"
-                >
-                  <FaExternalLinkAlt className="btn-icon" />
-                  <span>Live Demo</span>
                 </a>
               )}
             </div>
@@ -266,6 +299,174 @@ export default function ProjectDetail({ explicitId }) {
           </div>
         </section>
 
+        {/* Live Vercel Website Glimpse & Link Showcase */}
+        {project.liveUrl && (
+          <section className="detail-vercel-glimpse-section" aria-labelledby="vercel-glimpse-heading">
+            <div className="vercel-glimpse-header">
+              <div>
+                <div className="vercel-live-pill">
+                  <span className="vercel-dot-pulse" aria-hidden="true" />
+                  <span>{project.vercelLabel || "Published on Vercel"}</span>
+                </div>
+                <h2 id="vercel-glimpse-heading" className="vercel-glimpse-title">
+                  WEBSITE GLIMPSE &amp; LIVE DEPLOYMENT
+                </h2>
+              </div>
+
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="netflix-btn-red vercel-open-site-btn"
+              >
+                <FaExternalLinkAlt />
+                <span>Open Website</span>
+              </a>
+            </div>
+
+            {project.vercelHighlights && project.vercelHighlights.length > 0 && (
+              <div className="vercel-highlights-row">
+                {project.vercelHighlights.map((item, idx) => (
+                  <span key={idx} className="vercel-highlight-chip">
+                    <FaCheckCircle className="highlight-check-icon" />
+                    <span>{item}</span>
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div className="vercel-browser-frame">
+              {/* Browser Window Top Bar */}
+              <div className="browser-topbar">
+                <div className="browser-traffic-lights" aria-hidden="true">
+                  <span className="traffic-dot red" />
+                  <span className="traffic-dot yellow" />
+                  <span className="traffic-dot green" />
+                </div>
+
+                <div className="browser-url-bar">
+                  <FaLock className="browser-padlock-icon" aria-hidden="true" />
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="browser-url-link"
+                    title={project.liveUrl}
+                  >
+                    {project.liveUrl}
+                  </a>
+                </div>
+
+                <div className="browser-bar-actions">
+                  <button
+                    type="button"
+                    className="browser-action-btn"
+                    onClick={handleCopyLiveUrl}
+                    aria-label="Copy live website URL"
+                    title="Copy website URL"
+                  >
+                    {copiedUrl ? <FaCheck className="text-green" /> : <FaCopy />}
+                    <span>{copiedUrl ? "Copied" : "Copy"}</span>
+                  </button>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="browser-action-btn browser-action-visit"
+                    aria-label={`Open ${project.shortTitle} website in new tab`}
+                  >
+                    <FaExternalLinkAlt />
+                    <span>Visit</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Interactive Screenshot Glimpse Viewport */}
+              {activeGlimpse && (
+                <div className="browser-viewport">
+                  <img
+                    src={process.env.PUBLIC_URL + activeGlimpse.src}
+                    alt={activeGlimpse.title}
+                    className="browser-glimpse-img"
+                    onClick={() => setSelectedImage(activeGlimpse)}
+                  />
+
+                  <button
+                    type="button"
+                    className="browser-expand-btn"
+                    onClick={() => setSelectedImage(activeGlimpse)}
+                    aria-label="Expand website screenshot"
+                    title="View fullscreen"
+                  >
+                    <FaExpand />
+                    <span>Expand</span>
+                  </button>
+
+                  {glimpses.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        className="browser-nav-arrow prev"
+                        onClick={handlePrevGlimpse}
+                        aria-label="Previous website glimpse"
+                      >
+                        <FaChevronLeft />
+                      </button>
+                      <button
+                        type="button"
+                        className="browser-nav-arrow next"
+                        onClick={handleNextGlimpse}
+                        aria-label="Next website glimpse"
+                      >
+                        <FaChevronRight />
+                      </button>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {/* Caption & Page Counter */}
+              {activeGlimpse && (
+                <div className="browser-caption-bar">
+                  <div>
+                    <strong className="browser-caption-title">{activeGlimpse.title}</strong>
+                    {activeGlimpse.caption && (
+                      <p className="browser-caption-sub">{activeGlimpse.caption}</p>
+                    )}
+                  </div>
+                  {glimpses.length > 1 && (
+                    <span className="browser-slide-counter">
+                      {safePreviewIdx + 1} / {glimpses.length}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Thumbnail Strip */}
+            {glimpses.length > 1 && (
+              <div className="browser-thumbs-strip" role="list" aria-label="Website glimpses">
+                {glimpses.map((img, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    className={`browser-thumb-btn ${idx === safePreviewIdx ? "active" : ""}`}
+                    onClick={() => setActivePreviewIdx(idx)}
+                  >
+                    <img
+                      src={process.env.PUBLIC_URL + img.src}
+                      alt={img.title}
+                      className="browser-thumb-img"
+                      loading="lazy"
+                    />
+                    <span className="browser-thumb-label">{img.title}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
         {/* Tab Navigation (Overview, Problem, Solution, Architecture, My Role, Results) */}
         <section className="detail-tabs-section">
           <div className="detail-tabs-bar" role="tablist">
@@ -333,10 +534,12 @@ export default function ProjectDetail({ explicitId }) {
           </div>
         </section>
 
-        {/* Gallery / Schematics Showcase if project has multiple images */}
-        {project.images && project.images.length > 1 && (
+        {/* Gallery / Schematics Showcase */}
+        {project.images && project.images.length > 0 && (
           <section className="detail-gallery-section">
-            <h3 className="gallery-section-heading">Technical Schematics & Artifacts</h3>
+            <h3 className="gallery-section-heading">
+              {project.liveUrl ? "Project Glimpses & Credentials" : "Technical Schematics & Artifacts"}
+            </h3>
             <div className="gallery-grid">
               {project.images.map((img, iIdx) => (
                 <button
@@ -359,7 +562,7 @@ export default function ProjectDetail({ explicitId }) {
         )}
       </main>
 
-      {/* Interactive Watch Demo Simulator Modal */}
+      {/* Interactive Watch Demo / Website Glimpse Modal */}
       {demoModalOpen && (
         <div
           className="demo-modal-backdrop"
@@ -370,8 +573,10 @@ export default function ProjectDetail({ explicitId }) {
           <div className="demo-modal-container" onClick={(e) => e.stopPropagation()}>
             <div className="demo-modal-header">
               <div className="demo-modal-title">
-                <span className="modal-badge-red">LIVE SIMULATOR</span>
-                <h3>{project.title} — Interactive Demo</h3>
+                <span className="modal-badge-red">
+                  {project.isVercelPublished ? "VERCEL DEPLOYMENT" : "LIVE SIMULATOR"}
+                </span>
+                <h3>{project.title} — {project.isVercelPublished ? "Website Glimpse" : "Interactive Demo"}</h3>
               </div>
               <button
                 type="button"
@@ -384,49 +589,99 @@ export default function ProjectDetail({ explicitId }) {
             </div>
 
             <div className="demo-modal-body">
-              <div className="simulator-feed-card">
-                <div className="simulator-hud-metrics">
-                  <div className="sim-metric">
-                    <span className="sim-label">Sensor Telemetry</span>
-                    <span className="sim-val status-active">● Active (200Hz)</span>
+              {project.isVercelPublished ? (
+                <div className="simulator-feed-card vercel-modal-preview">
+                  {activeGlimpse && (
+                    <div className="vercel-modal-img-wrap">
+                      <img
+                        src={process.env.PUBLIC_URL + activeGlimpse.src}
+                        alt={activeGlimpse.title}
+                        className="vercel-modal-img"
+                      />
+                    </div>
+                  )}
+
+                  <div className="vercel-modal-url-box">
+                    <FaLock className="browser-padlock-icon" />
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="browser-url-link"
+                    >
+                      {project.liveUrl}
+                    </a>
                   </div>
-                  <div className="sim-metric">
-                    <span className="sim-label">Target Biomarker</span>
-                    <span className="sim-val">{project.hudData?.temperature || "36.5 °C"}</span>
-                  </div>
-                  <div className="sim-metric">
-                    <span className="sim-label">Infection Sepsis Risk</span>
-                    <span className="sim-val text-safe">Minimal / Healthy</span>
+
+                  <p className="sim-explanation">{project.tagline}</p>
+
+                  <div className="vercel-modal-cta-row">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="netflix-btn-red"
+                    >
+                      <FaExternalLinkAlt />
+                      <span>Open Website on Vercel</span>
+                    </a>
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="netflix-btn-dark"
+                      >
+                        <FaGithub />
+                        <span>View Source Code</span>
+                      </a>
+                    )}
                   </div>
                 </div>
-
-                <div className="simulator-chart-graphic">
-                  <svg viewBox="0 0 500 120" className="telemetry-chart-svg">
-                    <path
-                      d="M0,60 Q50,30 100,60 T200,60 T300,40 T400,70 T500,50"
-                      fill="none"
-                      stroke="#00d2ff"
-                      strokeWidth="3"
-                    />
-                    <path
-                      d="M0,60 Q50,80 100,50 T200,65 T300,75 T400,55 T500,65"
-                      fill="none"
-                      stroke="#E50914"
-                      strokeWidth="2"
-                      strokeDasharray="4 2"
-                    />
-                  </svg>
-                  <div className="chart-legend">
-                    <span className="legend-item blue">● pH Sensor Signal</span>
-                    <span className="legend-item red">-- DS18B20 Temp Probe</span>
+              ) : (
+                <div className="simulator-feed-card">
+                  <div className="simulator-hud-metrics">
+                    <div className="sim-metric">
+                      <span className="sim-label">Sensor Telemetry</span>
+                      <span className="sim-val status-active">● Active (200Hz)</span>
+                    </div>
+                    <div className="sim-metric">
+                      <span className="sim-label">Primary Reading</span>
+                      <span className="sim-val">{project.hudData?.temperature || "36.5 °C"}</span>
+                    </div>
+                    <div className="sim-metric">
+                      <span className="sim-label">System Status</span>
+                      <span className="sim-val text-safe">{project.hudData?.status || "Stable"}</span>
+                    </div>
                   </div>
-                </div>
 
-                <p className="sim-explanation">
-                  Simulating live ESP32 BLE GATT characteristic transmission and EfficientNet inference pipeline.
-                  In production, data is packaged into 16-byte telemetry packets and analyzed every 60 seconds.
-                </p>
-              </div>
+                  <div className="simulator-chart-graphic">
+                    <svg viewBox="0 0 500 120" className="telemetry-chart-svg">
+                      <path
+                        d="M0,60 Q50,30 100,60 T200,60 T300,40 T400,70 T500,50"
+                        fill="none"
+                        stroke="#00d2ff"
+                        strokeWidth="3"
+                      />
+                      <path
+                        d="M0,60 Q50,80 100,50 T200,65 T300,75 T400,55 T500,65"
+                        fill="none"
+                        stroke="#E50914"
+                        strokeWidth="2"
+                        strokeDasharray="4 2"
+                      />
+                    </svg>
+                    <div className="chart-legend">
+                      <span className="legend-item blue">● Primary Sensor Waveform</span>
+                      <span className="legend-item red">-- Reference Threshold</span>
+                    </div>
+                  </div>
+
+                  <p className="sim-explanation">
+                    {project.tabs?.solution || project.description}
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>

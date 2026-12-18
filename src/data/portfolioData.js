@@ -231,8 +231,10 @@ export const portfolioData = {
         "The AI-Powered Smart Bandage is an intelligent bio-sensing wearable engineered to monitor chronic wound environments in real time. By continuously tracking physiological biomarkers including pH level, temperature, and moisture dynamics without removing the sterile dressing, the system predicts infection onsets and accelerates clinical decision-making.",
       featured: true,
       hasDetailsPage: true,
+      isVercelPublished: false,
       github: "https://github.com/suchit-goled",
-      demoUrl: "https://github.com/suchit-goled",
+      demoUrl: null,
+      liveUrl: null,
       videoUrl: "#",
       hudData: {
         woundStatus: "Healing (78%)",
@@ -293,8 +295,10 @@ export const portfolioData = {
         "Conceived and prototyped during the Build for Bengaluru Hackathon 2025, the Smart Inhaler System addresses urban air pollution and respiratory vulnerabilities. By integrating an Arduino Uno with an MQ135 air quality sensor and GPS module, the device correlates inhaler actuation timestamps with localized particulate/gas data, alerting emergency contacts when hazardous triggers are detected.",
       featured: true,
       hasDetailsPage: true,
+      isVercelPublished: false,
       github: "https://github.com/suchit-goled",
-      demoUrl: "https://github.com/suchit-goled",
+      demoUrl: null,
+      liveUrl: null,
       hudData: {
         woundStatus: "Air Quality Index: 64",
         healingPercentage: 64,
@@ -344,8 +348,16 @@ export const portfolioData = {
         "An intelligent pharmaceutical CRM platform that orchestrates autonomous AI workflows using LangGraph and Python. Designed to manage healthcare provider relations, track prescription dynamics, and automate regulatory interaction logs with agentic memory and structured conversation states.",
       featured: true,
       hasDetailsPage: true,
+      isVercelPublished: true,
+      vercelLabel: "Published on Vercel",
       github: "https://github.com/suchit-goled/Pharmaceutical-CRM",
-      demoUrl: "https://github.com/suchit-goled/Pharmaceutical-CRM",
+      demoUrl: "https://pharmaceutical-crm-omega.vercel.app",
+      liveUrl: "https://pharmaceutical-crm-omega.vercel.app",
+      vercelHighlights: [
+        "Role-Based Access Control (Admin, Medical Director, Sales Rep)",
+        "HCP Clinical Detailing & Digital Prescription Management",
+        "Schedule H1 Compliance & Immutable Audit Trail"
+      ],
       hudData: {
         woundStatus: "Agents Active: 4",
         healingPercentage: 92,
@@ -375,7 +387,13 @@ export const portfolioData = {
         { name: "FastAPI", icon: "SiFastapi", role: "REST Services" }
       ],
       technologies: ["LangGraph", "Python", "React.js", "AI Agents", "State Machines", "REST APIs"],
-      images: []
+      images: [
+        {
+          src: "/previews/pharma-crm-home.png",
+          title: "MedIntel Pharma CRM — Clinical Enterprise Workspace",
+          caption: "Role-based clinical operations login & compliance workspace"
+        }
+      ]
     },
     {
       id: "product-catalog",
@@ -392,8 +410,16 @@ export const portfolioData = {
         "Developed during Promptathon by IVIS Labs, this system automates the creation of comprehensive e-commerce product catalogs from raw images. By combining OpenCV computer vision algorithms for feature localization with tuned LLM prompt engineering, it extracts visual attributes and generates structured product specifications, titles, and SEO-friendly copy.",
       featured: true,
       hasDetailsPage: true,
+      isVercelPublished: true,
+      vercelLabel: "Live on Vercel",
       github: "https://github.com/suchit-goled/Product-Management",
-      demoUrl: "https://github.com/suchit-goled/Product-Management",
+      demoUrl: "https://product-management-ochre-eight.vercel.app",
+      liveUrl: "https://product-management-ochre-eight.vercel.app",
+      vercelHighlights: [
+        "Live Enterprise Product Catalog Directory & Instant Filtering",
+        "AI Studio Powered by Groq Vision & Structured LLM Prompts",
+        "Export Center for Typeset PDF Catalogs, CSV & JSON Feeds"
+      ],
       hudData: {
         woundStatus: "Extraction: Complete",
         healingPercentage: 88,
@@ -424,7 +450,26 @@ export const portfolioData = {
       ],
       technologies: ["Python", "OpenCV", "Prompt Engineering", "Image Processing", "REST API", "AI"],
       images: [
-        { src: "/Hackathon_Certificate.jpeg", title: "Promptathon IVIS Labs Certificate" }
+        {
+          src: "/previews/product-catalog-home.png",
+          title: "Live Website — Product Catalog Directory",
+          caption: "Searchable directory with verified product entries, categories & pricing"
+        },
+        {
+          src: "/previews/product-catalog-ai.png",
+          title: "Product Catalog AI Studio",
+          caption: "Server-side Groq Vision & LLM workflow for visual attribute extraction"
+        },
+        {
+          src: "/previews/product-catalog-export.png",
+          title: "Catalog Export Center (PDF, CSV & JSON)",
+          caption: "Generate typeset multi-page PDF catalogs and structured JSON/CSV feeds"
+        },
+        {
+          src: "/Hackathon_Certificate.jpeg",
+          title: "Promptathon IVIS Labs Certificate",
+          caption: "Promptathon IVIS Labs hackathon credential"
+        }
       ]
     },
     {
@@ -442,8 +487,16 @@ export const portfolioData = {
         "Electronova (ElectroMart) is an end-to-end full-stack e-commerce web application tailored for consumer electronics. Built with MongoDB, Express.js, React.js, and Node.js (MERN), it features dynamic inventory management, granular category filters, shopping cart synchronization, and an administrative control panel for real-time order and product updates.",
       featured: true,
       hasDetailsPage: true,
+      isVercelPublished: true,
+      vercelLabel: "Published on Vercel",
       github: "https://github.com/suchit-goled/Project",
-      demoUrl: "https://github.com/suchit-goled/Project",
+      demoUrl: "https://project-suchitgoled-6118s-projects.vercel.app",
+      liveUrl: "https://project-suchitgoled-6118s-projects.vercel.app",
+      vercelHighlights: [
+        "Editorial Electronics Storefront (Audio, Workspace & Camera)",
+        "Department Navigation, Search, Cart & Wishlist Synchronization",
+        "Customer Support Portal, Seller Onboarding & Razorpay Checkout"
+      ],
       hudData: {
         woundStatus: "Database: Connected",
         healingPercentage: 100,
@@ -474,7 +527,21 @@ export const portfolioData = {
       ],
       technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "JWT Auth", "CSS3"],
       images: [
-        { src: "/Internship%20Certifiacte.png", title: "Full Stack Internship Certificate" }
+        {
+          src: "/previews/electronova-home.png",
+          title: "ElectroNova Storefront — Collections & Departments",
+          caption: "Editorial electronics storefront with department browsing & search"
+        },
+        {
+          src: "/previews/electronova-contact.png",
+          title: "ElectroNova Customer Support Portal",
+          caption: "Integrated customer care & message submission interface"
+        },
+        {
+          src: "/Internship%20Certificate.png",
+          title: "Full Stack Internship Certificate",
+          caption: "Prinston Smart Engineers full-stack internship completion"
+        }
       ]
     }
   ],

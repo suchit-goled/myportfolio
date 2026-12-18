@@ -16,7 +16,7 @@ describe('Project Detail Page Tests', () => {
     expect(screen.getByRole('button', { name: /watch demo/i })).toBeInTheDocument();
   });
 
-  test('renders Electronova MERN platform project details', () => {
+  test('renders Electronova MERN platform project details with Vercel glimpse and website link', () => {
     render(
       <BrowserRouter>
         <ProjectDetail explicitId="electronova" />
@@ -24,5 +24,31 @@ describe('Project Detail Page Tests', () => {
     );
     expect(screen.getByRole('heading', { level: 1, name: /electromart/i })).toBeInTheDocument();
     expect(screen.getByText(/full-stack electronics e-commerce/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /website glimpse & live deployment/i })).toBeInTheDocument();
+    const visitLink = screen.getByRole('link', { name: /visit live website/i });
+    expect(visitLink).toHaveAttribute('href', 'https://project-suchitgoled-6118s-projects.vercel.app');
+  });
+
+  test('renders Product Catalog Generator with live Vercel website link and multiple glimpses', () => {
+    render(
+      <BrowserRouter>
+        <ProjectDetail explicitId="product-catalog" />
+      </BrowserRouter>
+    );
+    expect(screen.getByRole('heading', { level: 1, name: /product catalog generator/i })).toBeInTheDocument();
+    const visitLink = screen.getByRole('link', { name: /visit live website/i });
+    expect(visitLink).toHaveAttribute('href', 'https://product-management-ochre-eight.vercel.app');
+    expect(screen.getByText(/1 \/ 4/i)).toBeInTheDocument();
+  });
+
+  test('renders Pharmaceutical CRM with Vercel website link and workspace glimpse', () => {
+    render(
+      <BrowserRouter>
+        <ProjectDetail explicitId="pharma-crm" />
+      </BrowserRouter>
+    );
+    expect(screen.getByRole('heading', { level: 1, name: /pharmaceutical crm/i })).toBeInTheDocument();
+    const visitLink = screen.getByRole('link', { name: /visit live website/i });
+    expect(visitLink).toHaveAttribute('href', 'https://pharmaceutical-crm-omega.vercel.app');
   });
 });
