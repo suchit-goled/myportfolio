@@ -23,7 +23,7 @@ describe('Project Detail Page Tests', () => {
       </BrowserRouter>
     );
     expect(screen.getByRole('heading', { level: 1, name: /electronova/i })).toBeInTheDocument();
-    expect(screen.getByText(/full-stack electronics e-commerce/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /full-stack electronics e-commerce/i })).toBeInTheDocument();
     expect(screen.getByText(/platform architecture/i)).toBeInTheDocument();
     expect(screen.getAllByText(/razorpay \+ cod/i).length).toBeGreaterThan(0);
     expect(screen.getByRole('heading', { name: /website glimpse & live deployment/i })).toBeInTheDocument();
@@ -38,7 +38,7 @@ describe('Project Detail Page Tests', () => {
       </BrowserRouter>
     );
     expect(screen.getByRole('heading', { level: 1, name: /product catalog generator/i })).toBeInTheDocument();
-    expect(screen.getByText(/catalog studio/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/catalog studio/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/google gemini/i).length).toBeGreaterThan(0);
     const visitLink = screen.getByRole('link', { name: /visit live website/i });
     expect(visitLink).toHaveAttribute('href', 'https://product-management-ochre-eight.vercel.app');
