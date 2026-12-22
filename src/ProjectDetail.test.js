@@ -24,6 +24,8 @@ describe('Project Detail Page Tests', () => {
     );
     expect(screen.getByRole('heading', { level: 1, name: /electronova/i })).toBeInTheDocument();
     expect(screen.getByText(/full-stack electronics e-commerce/i)).toBeInTheDocument();
+    expect(screen.getByText(/platform architecture/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/razorpay \+ cod/i).length).toBeGreaterThan(0);
     expect(screen.getByRole('heading', { name: /website glimpse & live deployment/i })).toBeInTheDocument();
     const visitLink = screen.getByRole('link', { name: /visit live website/i });
     expect(visitLink).toHaveAttribute('href', 'https://project-suchitgoled-6118s-projects.vercel.app');
@@ -36,6 +38,8 @@ describe('Project Detail Page Tests', () => {
       </BrowserRouter>
     );
     expect(screen.getByRole('heading', { level: 1, name: /product catalog generator/i })).toBeInTheDocument();
+    expect(screen.getByText(/catalog studio/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/google gemini/i).length).toBeGreaterThan(0);
     const visitLink = screen.getByRole('link', { name: /visit live website/i });
     expect(visitLink).toHaveAttribute('href', 'https://product-management-ochre-eight.vercel.app');
     expect(screen.getByText(/1 \/ 4/i)).toBeInTheDocument();
@@ -48,6 +52,8 @@ describe('Project Detail Page Tests', () => {
       </BrowserRouter>
     );
     expect(screen.getByRole('heading', { level: 1, name: /pharmaceutical crm/i })).toBeInTheDocument();
+    expect(screen.getByText(/agentic workflow/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/langgraph \+ groq/i).length).toBeGreaterThan(0);
     const visitLink = screen.getByRole('link', { name: /visit live website/i });
     expect(visitLink).toHaveAttribute('href', 'https://pharmaceutical-crm-omega.vercel.app');
   });

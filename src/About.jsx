@@ -61,8 +61,8 @@ function About() {
               <div className="pillar-icon">
                 <FaLaptopCode />
               </div>
-              <div className="pillar-title">MERN Full-Stack</div>
-              <div className="pillar-desc">Modern React.js, Express microservices, MongoDB aggregations & REST APIs.</div>
+              <div className="pillar-title">Full-Stack Web</div>
+              <div className="pillar-desc">React, Next.js, TypeScript, Node.js, NestJS, FastAPI, PostgreSQL &amp; MongoDB.</div>
             </div>
 
             <div className="pillar-item">

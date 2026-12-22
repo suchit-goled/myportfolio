@@ -101,7 +101,7 @@ export default function SearchModal({ isOpen, onClose }) {
               <p className="search-hint-lead">Search SUCHIT ORIGINALS catalogue</p>
               <div className="search-quick-tags">
                 <span className="quick-tag-label">Try searching:</span>
-                {["Smart Bandage", "React", "ESP32", "LangGraph", "Full Stack", "ICoICET"].map(
+                {["Smart Bandage", "LangGraph", "Gemini", "Razorpay", "ESP32", "Next.js"].map(
                   (tag) => (
                     <button
                       key={tag}

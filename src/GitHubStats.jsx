@@ -17,39 +17,43 @@ function GitHubStats() {
 
   const repositories = [
     {
-      name: "Project (Electronova)",
-      desc: "Full-stack electronics shopping platform with dynamic product catalog, admin management & MongoDB.",
+      name: "Project (ElectroNova / ElectroMart)",
+      desc: "Full-stack MERN electronics storefront with category discovery, cart/wishlist sync, Razorpay & COD checkout, JWT + Helmet security, and admin dashboard.",
       lang: "JavaScript / MERN",
-      tech: ["React.js", "Node.js", "Express", "MongoDB"],
-      url: "https://github.com/suchit-goled/Project"
+      tech: ["React 19", "Node.js", "Express", "MongoDB", "Razorpay"],
+      url: "https://github.com/suchit-goled/Project",
+      liveUrl: "https://project-suchitgoled-6118s-projects.vercel.app"
     },
     {
-      name: "Product-Management",
-      desc: "AI-powered product catalog generator using OpenCV image processing and prompt engineering.",
-      lang: "Python / AI",
-      tech: ["Python", "OpenCV", "Prompt Engineering"],
-      url: "https://github.com/suchit-goled/Product-Management"
+      name: "Product-Management (Catalog Generator)",
+      desc: "Multimodal AI catalog studio using Flask, OpenCV/Pillow, OCR, Google Gemini & Groq Vision with PDF, Excel (.xlsx), CSV, and JSON exports.",
+      lang: "Python / Flask AI",
+      tech: ["Python", "Flask", "Google Gemini", "OpenCV", "ReportLab"],
+      url: "https://github.com/suchit-goled/Product-Management",
+      liveUrl: "https://product-management-ochre-eight.vercel.app"
     },
     {
-      name: "Pharmaceutical-CRM",
-      desc: "Intelligent agentic customer relationship management application orchestrating LangGraph and React.",
-      lang: "Python / LangGraph",
-      tech: ["LangGraph", "AI Agents", "React"],
-      url: "https://github.com/suchit-goled/Pharmaceutical-CRM"
+      name: "Pharmaceutical-CRM (MedIntel)",
+      desc: "AI-powered Pharmaceutical CRM using React, TypeScript, Redux Toolkit, FastAPI, LangGraph, and Groq LLMs with RBAC and visit intelligence.",
+      lang: "TypeScript / FastAPI / LangGraph",
+      tech: ["TypeScript", "React", "FastAPI", "LangGraph", "Groq LLM"],
+      url: "https://github.com/suchit-goled/Pharmaceutical-CRM",
+      liveUrl: "https://pharmaceutical-crm-omega.vercel.app"
     },
     {
-      name: "myportfolio",
-      desc: "Personal developer portfolio engineered with React 19, Framer Motion, and modern UI tokens.",
+      name: "myportfolio (SUCHIT ORIGINALS)",
+      desc: "Personal developer portfolio engineered with React 19, Framer Motion, interactive project glimpses, and responsive dark-mode UI.",
       lang: "React / CSS3",
-      tech: ["React 19", "Framer Motion", "Jest"],
-      url: "https://github.com/suchit-goled/myportfolio"
+      tech: ["React 19", "Framer Motion", "Jest", "Vercel"],
+      url: "https://github.com/suchit-goled/myportfolio",
+      liveUrl: "https://suchit-goled.vercel.app"
     }
   ];
 
   const githubMetrics = [
     { label: "Public Repositories", value: "10+", icon: <FaFolderOpen /> },
-    { label: "Core Tech Focus", value: "MERN • IoT • AI", icon: <FaLayerGroup /> },
-    { label: "Primary Languages", value: "JavaScript • Python • C++", icon: <FaCode /> },
+    { label: "Core Tech Focus", value: "Full Stack • IoT • AI", icon: <FaLayerGroup /> },
+    { label: "Primary Languages", value: "TS • JS • Python • Go • C++", icon: <FaCode /> },
     { label: "Developer Workflow", value: "Git • GitHub • VS Code", icon: <FaTerminal /> }
   ];
 
@@ -163,16 +167,30 @@ function GitHubStats() {
                 </div>
               </div>
 
-              <a
-                href={repo.url}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-secondary btn-sm"
-                style={{ width: "fit-content" }}
-              >
-                <span>Browse Code</span>
-                <FaExternalLinkAlt style={{ fontSize: "0.75rem" }} />
-              </a>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+                <a
+                  href={repo.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secondary btn-sm"
+                  style={{ width: "fit-content" }}
+                >
+                  <span>Browse Code</span>
+                  <FaExternalLinkAlt style={{ fontSize: "0.75rem" }} />
+                </a>
+                {repo.liveUrl && (
+                  <a
+                    href={repo.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-primary btn-sm"
+                    style={{ width: "fit-content" }}
+                  >
+                    <span>Live Site</span>
+                    <FaExternalLinkAlt style={{ fontSize: "0.75rem" }} />
+                  </a>
+                )}
+              </div>
             </motion.div>
           ))}
         </div>

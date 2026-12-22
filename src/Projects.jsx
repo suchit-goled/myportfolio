@@ -8,9 +8,9 @@ export default function Projects() {
 
   const filterOptions = [
     { id: "all", label: "All Originals" },
-    { id: "IoT & Healthcare AI", label: "IoT & Bio-Sensors" },
-    { id: "AI & Full Stack", label: "AI & Agents" },
-    { id: "Full Stack MERN", label: "Full Stack MERN" }
+    { id: "iot", label: "IoT & Bio-Sensors" },
+    { id: "ai", label: "AI & Agents" },
+    { id: "fullstack", label: "Full Stack & MERN" }
   ];
 
   const projects = portfolioData.projects;
@@ -18,11 +18,20 @@ export default function Projects() {
   const filtered =
     filter === "all"
       ? projects
-      : projects.filter(
-          (p) =>
-            p.category.toLowerCase().includes(filter.toLowerCase()) ||
-            p.badges.some((b) => b.toLowerCase().includes(filter.toLowerCase()))
-        );
+      : projects.filter((p) => {
+          const cat = p.category.toLowerCase();
+          const badges = p.badges.map((b) => b.toLowerCase());
+          if (filter === "iot") {
+            return cat.includes("iot") || badges.some((b) => b.includes("iot") || b.includes("hardware"));
+          }
+          if (filter === "ai") {
+            return cat.includes("ai") || badges.some((b) => b.includes("ai"));
+          }
+          if (filter === "fullstack") {
+            return cat.includes("full stack") || cat.includes("mern") || badges.some((b) => b.includes("mern") || b.includes("full stack"));
+          }
+          return true;
+        });
 
   const getPosterGradient = (id) => {
     switch (id) {

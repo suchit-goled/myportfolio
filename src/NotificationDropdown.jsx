@@ -7,36 +7,36 @@ export default function NotificationDropdown({ isOpen, onClose }) {
 
   const notifications = [
     {
+      id: "notif-digikit",
+      icon: <FaBriefcase className="notif-icon blue" />,
+      title: "Web Development Intern at DIGIKIT",
+      time: "Oct 2026 – Present",
+      text: "Building Next.js, TypeScript, NestJS, Go & Frappe applications on-site in Bengaluru.",
+      link: "#full-story"
+    },
+    {
       id: "notif-1",
       icon: <FaTrophy className="notif-icon gold" />,
-      title: "ICoICET 2026 Research Accepted",
-      time: "Recent Update",
-      text: "Research paper on AI-Powered Smart Bandage accepted with minor revisions.",
+      title: "IEEE ICoICET 2026 Paper Accepted",
+      time: "Research Update",
+      text: "Research paper on AI-Powered Smart Bandage accepted for IEEE ICoICET 2026.",
       link: "/project/ai-smart-bandage"
     },
     {
       id: "notif-2",
-      icon: <FaBriefcase className="notif-icon blue" />,
-      title: "Internship Completed",
-      time: "May 2026",
-      text: "4-month Full Stack Web Development Internship at Prinston Smart Engineers.",
-      link: "/project/electronova"
+      icon: <FaMicrochip className="notif-icon red" />,
+      title: "Live Vercel Showcases Updated",
+      time: "Projects",
+      text: "Explore website glimpses & live links for Catalog Generator, Pharma CRM, and ElectroNova.",
+      link: "/project/product-catalog"
     },
     {
       id: "notif-3",
       icon: <FaGraduationCap className="notif-icon purple" />,
-      title: "ECE Academic Progress",
-      time: "Acharya Institute of Tech",
-      text: "Consistent 7.9 CGPA across Embedded Systems, IoT, DSP & Software Systems.",
+      title: "ECE Graduate · Acharya Institute",
+      time: "CGPA 7.9",
+      text: "B.Tech in Electronics & Communication Engineering across Embedded, IoT & Software.",
       link: "#full-story"
-    },
-    {
-      id: "notif-4",
-      icon: <FaMicrochip className="notif-icon red" />,
-      title: "Build for Bengaluru Hackathon",
-      time: "Hardware Prototyping",
-      text: "Demonstrated IoT Smart Inhaler with live AQI & emergency telemetry.",
-      link: "/project/smart-inhaler"
     }
   ];
 

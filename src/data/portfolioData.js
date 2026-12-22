@@ -168,14 +168,14 @@ export const portfolioData = {
     {
       season: "S01",
       title: "THE AI BUILDER",
-      subtitle: "Autonomous Agents & Machine Intelligence",
+      subtitle: "Autonomous Agents & Multimodal AI",
       description:
-        "Building reviewable AI workflows using LangGraph, Python image processing and structured LLM prompts.",
-      tags: ["AI", "ML", "Python", "Flask"],
+        "Building human-reviewable AI workflows using LangGraph, Groq LLM, Google Gemini, OpenCV/Pillow image processing, and structured prompt pipelines.",
+      tags: ["LangGraph", "Gemini", "Groq LLM", "OpenCV"],
       theme: "red",
       visual: "brain",
       projectId: "pharma-crm",
-      features: ["Pharmaceutical CRM", "Product Catalog Generator", "LangGraph Statecharts", "Computer Vision"]
+      features: ["Pharmaceutical CRM", "Product Catalog Generator", "LangGraph Pipelines", "Multimodal Vision"]
     },
     {
       season: "S02",
@@ -194,24 +194,24 @@ export const portfolioData = {
       title: "THE FULL-STACK DEVELOPER",
       subtitle: "High-Performance Web Platforms",
       description:
-        "Architecting production-ready web applications with React, Node.js, Express, and MongoDB. Scalable REST APIs, responsive UIs, and real-time state management.",
-      tags: ["MERN", "React", "Node.js", "MongoDB"],
+        "Architecting production web applications with React, Next.js, TypeScript, Node.js, NestJS, Express, FastAPI, PostgreSQL, and MongoDB.",
+      tags: ["Next.js", "TypeScript", "MERN", "FastAPI"],
       theme: "purple",
       visual: "code",
       projectId: "electronova",
-      features: ["ElectroNova Platform", "JWT Secure Auth", "Admin Dashboard", "Responsive Layouts"]
+      features: ["ElectroNova Platform", "JWT & RBAC Security", "Razorpay Checkout", "Admin Dashboard"]
     },
     {
       season: "S04",
       title: "THE INNOVATOR",
       subtitle: "Peer-Reviewed Research & Rapid Prototypes",
       description:
-        "Transforming experimental engineering concepts into tested, demonstrated prototypes. Winner at city hackathons and author of international conference research.",
-      tags: ["Research", "Experiments", "Concepts", "Personal innovations"],
+        "Transforming experimental engineering concepts into tested, demonstrated prototypes. Built solutions at city hackathons and published IEEE ICoICET 2026 research.",
+      tags: ["IEEE Research", "Hackathons", "IoT", "Prototypes"],
       theme: "amber",
       visual: "spark",
       projectId: "smart-inhaler",
-      features: ["ICoICET 2026 Paper", "Build for Bengaluru", "Promptathon IVIS", "Continuous Exploration"]
+      features: ["IEEE ICoICET 2026", "Build for Bengaluru", "Promptathon IVIS", "Continuous Exploration"]
     }
   ],
 
@@ -222,13 +222,13 @@ export const portfolioData = {
       series: "SUCHIT ORIGINALS",
       title: "AI-POWERED SMART BANDAGE",
       shortTitle: "Smart Bandage",
-      subtitle: "Real-Time Wound Monitoring & Automated Healing",
+      subtitle: "Real-Time Wound Monitoring & CNN Classification",
       category: "IoT & Healthcare AI",
-      badges: ["AI/ML", "IoT", "Healthcare", "Research"],
+      badges: ["AI/ML", "IoT", "CNN", "IEEE ICoICET"],
       tagline:
-        "An intelligent wound-care solution using ZnO nanoparticles, DS18B20, pH sensors and AI (EfficientNet) for real-time wound monitoring and automated healing insights.",
+        "An intelligent wound-care system combining ESP32 biomedical sensors (pH, DS18B20 temperature, ZnO substrate) with a CNN/EfficientNet classification module and wireless cloud monitoring.",
       description:
-        "The AI-Powered Smart Bandage is an intelligent bio-sensing wearable engineered to monitor chronic wound environments in real time. By continuously tracking physiological biomarkers including pH level, temperature, and moisture dynamics without removing the sterile dressing, the system predicts infection onsets and accelerates clinical decision-making.",
+        "The AI-Powered Smart Bandage is an intelligent bio-sensing wearable engineered to monitor chronic wound environments in real time. Using an ESP32 microcontroller and biomedical sensors to continuously track pH, temperature, and moisture alongside a CNN-based wound classification module and wireless cloud telemetry, it supports early infection detection without disturbing sterile dressings. Research paper published through IEEE ICoICET 2026.",
       featured: true,
       hasDetailsPage: true,
       isVercelPublished: false,
@@ -237,35 +237,44 @@ export const portfolioData = {
       liveUrl: null,
       videoUrl: "#",
       hudData: {
+        label: "Telemetry Status",
+        tag: "LIVE FEED",
+        percentage: 78,
+        title: "Healing (78%)",
+        trend: "Positive Recovery",
         woundStatus: "Healing (78%)",
         healingPercentage: 78,
         temperature: "36.5 °C",
         phLevel: "7.1",
         status: "Stable",
-        trend: "Positive Recovery"
+        metrics: [
+          { key: "Temperature", val: "36.5 °C", icon: "temp" },
+          { key: "pH Level", val: "7.1", icon: "ph" },
+          { key: "Biomarker Status", val: "Stable", icon: "status", ok: true }
+        ]
       },
       tabs: {
         overview:
-          "An AI-powered smart bandage that monitors wound conditions in real time using biosensors and computer vision, enabling early detection of infection and personalized healing support. Incorporates embedded micro-circuitry on a flexible substrate for non-invasive patient care.",
+          "An AI-powered smart bandage combining biomedical sensors and CNN-based wound classification with wireless cloud monitoring for real-time infection detection and healing assessment.",
         problem:
-          "Traditional wound care requires frequent bandage removals for visual inspection, causing acute patient discomfort, disruption of epithelial tissue, and heightened risk of secondary bacterial infection. Healthcare providers currently lack non-invasive telemetry to detect early sepsis prior to visible symptoms.",
+          "Traditional wound care requires frequent bandage removals for visual inspection, causing patient discomfort, disruption of healing tissue, and heightened risk of secondary bacterial infection before clinical symptoms appear.",
         solution:
-          "We engineered a multi-layer smart dressing integrating electrochemical pH sensors and precision DS18B20 temperature probes connected to an ultra-low-power ESP32 microcontroller. Real-time telemetry streams over Bluetooth Low Energy (BLE) to a predictive AI model that computes infection indices and automated healing analytics.",
+          "Engineered a multi-layer smart dressing integrating electrochemical pH sensors and precision DS18B20 temperature probes with an ultra-low-power ESP32 microcontroller. Real-time readings stream wirelessly to a cloud dashboard alongside a CNN (EfficientNet) wound classification model.",
         architecture:
-          "Layer 1: Biocompatible ZnO nanoparticle sensing substrate in direct contact with wound exudate. Layer 2: Signal conditioning amplifier circuit. Layer 3: ESP32 telemetry controller with sleep-wake power gating. Layer 4: Mobile/Cloud ingestion dashboard running EfficientNet inference.",
+          "Layer 1: Biocompatible ZnO nanoparticle sensing substrate. Layer 2: Signal conditioning circuit. Layer 3: ESP32 BLE/Wi-Fi telemetry controller. Layer 4: Cloud ingestion & CNN/EfficientNet wound classification module.",
         myRole:
-          "Led system design, embedded hardware prototyping, sensor circuit calibration, C++ firmware programming, BLE GATT profile configuration, and empirical validation for the ICoICET 2026 research submission.",
+          "Led system architecture, embedded hardware prototyping, sensor circuit calibration, C++ ESP32 firmware programming, cloud telemetry integration, and research documentation for IEEE ICoICET 2026.",
         results:
-          "Successfully maintained continuous 24-hour non-invasive telemetry logging in laboratory testing. Detects pH alkalinity shifts (>7.4) associated with bacterial colonisation hours before visible symptoms. Research paper accepted with minor revisions at ICoICET 2026."
+          "Demonstrated continuous non-invasive wound biomarker telemetry and wireless cloud logging; research paper accepted and published through IEEE ICoICET 2026."
       },
       techStackChips: [
-        { name: "Python", icon: "FaPython", role: "AI & Data Pipeline" },
-        { name: "TensorFlow", icon: "SiTensorflow", role: "Model Training" },
-        { name: "Arduino", icon: "SiArduino", role: "Hardware Control" },
+        { name: "Python", icon: "FaPython", role: "CNN & Data Pipeline" },
+        { name: "TensorFlow", icon: "SiTensorflow", role: "EfficientNet / CNN" },
+        { name: "Arduino", icon: "SiArduino", role: "Sensor Firmware" },
         { name: "NanoEdge AI", icon: "FaBrain", role: "Edge Inference" },
-        { name: "ESP32", icon: "FaMicrochip", role: "BLE Microcontroller" }
+        { name: "ESP32", icon: "FaMicrochip", role: "BLE/Wi-Fi MCU" }
       ],
-      technologies: ["ESP32", "BLE", "IoT", "Arduino", "ThingSpeak", "Electrochemical Sensors", "Predictive AI"],
+      technologies: ["ESP32", "CNN / EfficientNet", "BLE & Cloud", "Arduino", "ThingSpeak", "Electrochemical Sensors", "TensorFlow"],
       images: [
         { src: "/Bandage_Layers.png", title: "Smart Bandage Layer Architecture" },
         { src: "/Testing_Sensors.png", title: "Electrochemical Sensor Testing Bench" },
@@ -290,9 +299,9 @@ export const portfolioData = {
       category: "IoT & Hardware",
       badges: ["IoT", "Hardware", "Healthcare", "Emergency"],
       tagline:
-        "IoT-enabled respiratory assistant combining MQ135 air quality detection, GPS geotagging, and automated emergency alerts for chronic asthma patients.",
+        "IoT-enabled respiratory assistant combining MQ135 air quality detection, GPS geotagging, Bluetooth telemetry, and automated threshold alerts for asthma patients.",
       description:
-        "Conceived and prototyped during the Build for Bengaluru Hackathon 2025, the Smart Inhaler System addresses urban air pollution and respiratory vulnerabilities. By integrating an Arduino Uno with an MQ135 air quality sensor and GPS module, the device correlates inhaler actuation timestamps with localized particulate/gas data, alerting emergency contacts when hazardous triggers are detected.",
+        "Conceived and prototyped during the Build for Bengaluru Hackathon 2025, the Smart Inhaler System addresses urban air pollution and respiratory vulnerabilities. By integrating an Arduino Uno with an MQ135 air quality sensor, Bluetooth, and GPS module, the device correlates inhaler actuation timestamps with localized gas/particulate data and triggers alerts when thresholds are exceeded.",
       featured: true,
       hasDetailsPage: true,
       isVercelPublished: false,
@@ -300,26 +309,35 @@ export const portfolioData = {
       demoUrl: null,
       liveUrl: null,
       hudData: {
+        label: "Environmental Telemetry",
+        tag: "IOT NODE",
+        percentage: 64,
+        title: "Air Quality Index: 64",
+        trend: "GPS Geofenced",
         woundStatus: "Air Quality Index: 64",
         healingPercentage: 64,
         temperature: "28.2 °C",
         phLevel: "AQI: Moderate",
         status: "Normal",
-        trend: "GPS Geofenced"
+        metrics: [
+          { key: "Ambient Temp", val: "28.2 °C", icon: "temp" },
+          { key: "Air Quality", val: "AQI Moderate", icon: "air" },
+          { key: "Sensor Status", val: "Normal", icon: "status", ok: true }
+        ]
       },
       tabs: {
         overview:
-          "A connected respiratory inhaler add-on that continuously monitors particulate air pollution (CO, smoke, NOx) during patient medication dosage, recording geographic coordinates of respiratory attacks to identify urban pollution triggers.",
+          "A connected respiratory inhaler add-on that continuously monitors surrounding air quality (CO, smoke, NOx) during patient medication dosage and logs geographic coordinates of respiratory triggers.",
         problem:
-          "Asthma and COPD patients often suffer acute respiratory attacks without knowing the environmental atmospheric trigger. Doctors lack contextual exposure history regarding where and under what AQI levels the patient required emergency doses.",
+          "Asthma and COPD patients often suffer acute respiratory attacks without knowing the environmental atmospheric trigger, while clinicians lack contextual exposure history during emergency events.",
         solution:
-          "Equipped the inhaler canister collar with a micro-switch trigger, an MQ135 electrochemical gas sensor, and a high-precision GPS module. Whenever the inhaler is depressed, the system logs the exact air quality readings and coordinates, broadcasting SMS alerts if toxic thresholds are exceeded.",
+          "Equipped the inhaler collar with a micro-switch trigger, an MQ135 gas sensor, Bluetooth connectivity, and a GPS module. Upon actuation, the unit captures air quality readings and coordinates, sounding local alerts and sending emergency notifications when thresholds are exceeded.",
         architecture:
-          "Arduino microcontroller unit coupled to analog MQ135 sensor array, NMEA GPS receiver, GSM/SMS module, and on-device buzzer for immediate patient hazard notification.",
+          "Arduino microcontroller unit coupled to analog MQ135 sensor array, NMEA GPS receiver, Bluetooth/GSM telemetry interface, and on-device piezo buzzer for immediate hazard alerts.",
         myRole:
-          "Hardware Lead: Designed circuit schematic, breadboard prototype, sensor calibration routines, and rapid 12-hour hackathon firmware implementation.",
+          "Hardware Lead: Designed circuit schematic, breadboard prototype, sensor threshold calibration, and rapid 12-hour hackathon firmware implementation.",
         results:
-          "Demonstrated working live prototype at Build for Bengaluru Hackathon 2025; successfully transmitted simulated emergency telemetry and geotagged asthma triggers within seconds."
+          "Demonstrated working live prototype at Build for Bengaluru Hackathon 2025; transmitted simulated emergency telemetry and geotagged asthma triggers."
       },
       techStackChips: [
         { name: "Arduino Uno", icon: "SiArduino", role: "Microcontroller" },
@@ -327,11 +345,11 @@ export const portfolioData = {
         { name: "GPS Module", icon: "FaMapMarkerAlt", role: "Geotagging" },
         { name: "Embedded C++", icon: "SiCplusplus", role: "Firmware Logic" }
       ],
-      technologies: ["Arduino Uno", "MQ135 Sensor", "GPS Module", "Embedded C++", "IoT Telemetry"],
+      technologies: ["Arduino Uno", "MQ135 Sensor", "GPS Module", "Bluetooth", "Embedded C++", "IoT Telemetry"],
       images: [
         { src: "/BuildForBangalore.png", title: "Build for Bengaluru Hackathon Certificate" }
       ],
-      hardware: ["Arduino Uno R3", "MQ135 Gas Sensor", "NEO-6M GPS Module", "Piezo Buzzer", "9V Power Pack"]
+      hardware: ["Arduino Uno R3", "MQ135 Gas Sensor", "NEO-6M GPS Module", "Bluetooth Module", "Piezo Buzzer"]
     },
     {
       id: "pharma-crm",
@@ -339,13 +357,13 @@ export const portfolioData = {
       series: "SUCHIT ORIGINALS",
       title: "PHARMACEUTICAL CRM",
       shortTitle: "Pharma CRM",
-      subtitle: "AI-Assisted Visit Logging & Role-Based Workflows",
+      subtitle: "AI-Assisted Clinical Detailing & Role-Based Workflows",
       category: "AI & Full Stack",
-      badges: ["AI/ML", "LangGraph", "Python", "Full Stack"],
+      badges: ["AI/ML", "LangGraph", "TypeScript", "FastAPI"],
       tagline:
-        "Agentic customer relationship management application for pharmaceutical pipelines built with LangGraph, Python, and React.",
+        "AI-powered Pharmaceutical CRM built with React, TypeScript, Redux Toolkit, FastAPI, LangGraph, and Groq LLMs to convert natural-language representative visits into structured CRM records.",
       description:
-        "React and TypeScript CRM with a FastAPI backend, SQLAlchemy persistence, role-based workflows, and a sequential LangGraph pipeline for structuring representative visit notes. AI results require human review.",
+        "MedIntel Pharma CRM is a full-stack React, TypeScript, and Redux Toolkit application powered by a FastAPI backend, SQLAlchemy persistence, and a sequential LangGraph + Groq LLM pipeline. It automates interaction extraction, sentiment analysis, visit intelligence, compliance validation, and conversational follow-ups with mandatory human review.",
       featured: true,
       hasDetailsPage: true,
       isVercelPublished: true,
@@ -354,39 +372,49 @@ export const portfolioData = {
       demoUrl: "https://pharmaceutical-crm-omega.vercel.app",
       liveUrl: "https://pharmaceutical-crm-omega.vercel.app",
       vercelHighlights: [
+        "AI Interaction Extraction & Visit Intelligence (LangGraph + Groq)",
         "Role-Based Access Control (Admin, Medical Director, Sales Rep)",
-        "HCP Clinical Detailing & Digital Prescription Management",
-        "Schedule H1 Compliance & Immutable Audit Trail"
+        "Compliance Validation, Sentiment Analysis & AI Assistant"
       ],
       hudData: {
+        label: "Agentic Workflow",
+        tag: "LANGGRAPH",
+        percentage: 100,
+        title: "Workflow: Sequential",
+        trend: "Human-in-Loop",
         woundStatus: "Workflow: Sequential",
-        healingPercentage: 0,
-        temperature: "Graph: Stable",
+        healingPercentage: 100,
+        temperature: "LangGraph + Groq",
         phLevel: "Review: Required",
         status: "Online",
-        trend: "Demo Data"
+        metrics: [
+          { key: "AI Engine", val: "LangGraph + Groq", icon: "ai" },
+          { key: "Backend API", val: "FastAPI + SQLAlchemy", icon: "server" },
+          { key: "Access Control", val: "Role-Based RBAC", icon: "shield", ok: true }
+        ]
       },
       tabs: {
         overview:
-          "A demonstration CRM for representative visit logging and synthetic healthcare workflows, including patient, doctor, pharmacist and administration views.",
+          "An AI-powered Pharmaceutical CRM supporting medical representatives, medical directors, and administrators. Converts natural-language doctor visit notes into structured records, summarizes interactions, scores sentiment and visit intelligence, validates compliance, and includes a conversational Pharma AI Assistant.",
         problem:
-          "Representatives need a structured way to record visits, track follow-ups and review notes without repeatedly entering the same details.",
+          "Pharmaceutical field representatives spend significant time manually logging doctor interactions, samples, follow-ups, and compliance checks across strict regulatory workflows.",
         solution:
-          "A React form and FastAPI API integrate structured AI extraction, reviewable suggestions and role-gated records. When the AI provider is unavailable, deterministic rules produce a draft.",
+          "Built a React + TypeScript + Redux Toolkit frontend integrated with FastAPI and a sequential LangGraph + Groq LLM pipeline for structured extraction, next-action recommendations, and conversational editing—falling back to deterministic rule-based drafts when no LLM provider is available, with human review required before saving.",
         architecture:
-          "React/TypeScript + FastAPI + SQLAlchemy (PostgreSQL or SQLite) + a sequential LangGraph pipeline. Persistent graph checkpointing and autonomous scheduling are not implemented.",
+          "React + TypeScript + Redux Toolkit + Tailwind CSS frontend · FastAPI REST backend · SQLAlchemy (PostgreSQL / SQLite) · Sequential LangGraph & Groq LLM workflow · Role-based RBAC & immutable audit trail.",
         myRole:
-          "Built the React interfaces, FastAPI endpoints, data models, role workflows and LangGraph node integration.",
+          "Designed and implemented the React/TypeScript UI, Redux Toolkit state, FastAPI endpoints, SQLAlchemy data models, role-based access workflows, and LangGraph + Groq node pipeline.",
         results:
-          "Implemented note-to-record drafts, interaction history, role workflows and synthetic extraction regression examples. No measured productivity improvement or clinical accuracy is claimed."
+          "Delivered end-to-end interaction extraction, sentiment and visit intelligence workflows, compliance checks, and conversational email/follow-up drafting with synthetic regression test cases."
       },
       techStackChips: [
-        { name: "LangGraph", icon: "FaBrain", role: "Agentic Orchestration" },
-        { name: "Python", icon: "FaPython", role: "Backend & Logic" },
-        { name: "React.js", icon: "FaReact", role: "User Interface" },
-        { name: "FastAPI", icon: "SiFastapi", role: "REST Services" }
+        { name: "React.js", icon: "FaReact", role: "Frontend UI" },
+        { name: "TypeScript", icon: "SiTypescript", role: "Typed Client" },
+        { name: "Redux Toolkit", icon: "SiRedux", role: "State Management" },
+        { name: "LangGraph", icon: "FaBrain", role: "Agentic Pipeline" },
+        { name: "FastAPI", icon: "SiFastapi", role: "REST Backend" }
       ],
-      technologies: ["LangGraph", "Python", "React.js", "AI Agents", "State Machines", "REST APIs"],
+      technologies: ["React", "TypeScript", "Redux Toolkit", "FastAPI", "LangGraph", "Groq LLM", "SQLAlchemy", "Tailwind CSS"],
       images: [
         {
           src: "/previews/pharma-crm-home.png",
@@ -401,13 +429,13 @@ export const portfolioData = {
       series: "SUCHIT ORIGINALS",
       title: "PRODUCT CATALOG GENERATOR",
       shortTitle: "Catalog Generator",
-      subtitle: "Automated Visual Attribute Extraction & Prompt Workflows",
+      subtitle: "Multimodal AI Cataloging, OCR & Multi-Format Publishing",
       category: "AI & Computer Vision",
-      badges: ["AI/ML", "Pillow", "Prompt Engineering", "Retail"],
+      badges: ["AI/ML", "Google Gemini", "OpenCV", "Flask"],
       tagline:
-        "Flask catalog studio that creates editable product drafts from images or text and exports PDF, CSV and JSON.",
+        "Multimodal AI catalog studio using Flask, OpenCV/Pillow, OCR, Google Gemini, and Groq Vision to extract product specs from images or briefs and export PDF, Excel, CSV, and JSON.",
       description:
-        "Product catalog application using Flask, SQLite, Pillow image validation and optional Groq or Gemini generation. Users review generated attributes before saving or exporting them.",
+        "An enterprise-ready Flask product cataloging platform combining OpenCV/Pillow image validation, OCR + regex signal extraction, and structured Google Gemini / Groq LLM synthesis. Features catalog governance with human verification, audit trails, RBAC, and branded ReportLab PDF, OpenPyXL Excel (.xlsx), CSV, and JSON exports.",
       featured: true,
       hasDetailsPage: true,
       isVercelPublished: true,
@@ -416,39 +444,49 @@ export const portfolioData = {
       demoUrl: "https://product-management-ochre-eight.vercel.app",
       liveUrl: "https://product-management-ochre-eight.vercel.app",
       vercelHighlights: [
-        "Live Enterprise Product Catalog Directory & Instant Filtering",
-        "AI Studio Powered by Groq Vision & Structured LLM Prompts",
-        "Export Center for Typeset PDF Catalogs, CSV & JSON Feeds"
+        "Multimodal Vision & OCR Extraction (Gemini + Groq + OpenCV)",
+        "Catalog Governance, Audit Trail & Role-Based Studio Access",
+        "Export Center: Branded PDF (ReportLab), Excel, CSV & JSON"
       ],
       hudData: {
+        label: "Catalog Studio",
+        tag: "MULTIMODAL AI",
+        percentage: 100,
+        title: "AI Studio Ready",
+        trend: "Verified Drafts",
         woundStatus: "Extraction: Complete",
-        healingPercentage: 0,
-        temperature: "Inference: Provider-dependent",
-        phLevel: "Accuracy: Not benchmarked",
+        healingPercentage: 100,
+        temperature: "OpenCV + Pillow",
+        phLevel: "Gemini / Groq",
         status: "Ready",
-        trend: "Review Draft"
+        metrics: [
+          { key: "Vision Engine", val: "OpenCV + Pillow", icon: "ai" },
+          { key: "AI Synthesis", val: "Gemini / Groq", icon: "server" },
+          { key: "Exports", val: "PDF · XLSX · CSV", icon: "export", ok: true }
+        ]
       },
       tabs: {
         overview:
-          "Upload a product image or enter a brief, review an editable catalog draft, save it and export PDF, CSV or JSON.",
+          "Upload product photographs, packaging labels, or technical briefs to generate editable catalog entries with OCR and multimodal AI, verify fields in the directory, and publish multi-format exports (PDF, Excel, CSV, JSON).",
         problem:
-          "Manual product cataloging for high-volume retail merchants requires tedious manual measurement, colour tagging, and copy writing, introducing human error and prolonged time-to-market.",
+          "Manual product cataloging across high-volume retail inventories requires repetitive image inspection, specification formatting, and multi-channel export preparation.",
         solution:
-          "Pillow validates and normalizes uploaded images. Server-side provider integrations generate editable catalog fields, with a local draft fallback when no provider is available.",
+          "Combines OpenCV image preprocessing, Pillow metadata scrubbing, OCR + regex signal extraction, and structured Google Gemini / Groq synthesis with anti-hallucination guardrails and a deterministic fallback when no AI key is configured.",
         architecture:
-          "Flask + SQLite + Pillow + optional Groq/Gemini APIs + ReportLab exports. Serverless temporary storage is suitable only for a disposable demo.",
+          "Flask 3.1 + SQLite / MongoDB + OpenCV & Pillow + Google Gemini / Groq Vision APIs + ReportLab PDF & OpenPyXL XLSX exporters + HMAC sessions, CSRF/Origin checks, and RBAC.",
         myRole:
-          "Built catalog ingestion, editable drafts, persistence, export generation and frontend integration.",
+          "Built the Flask backend, multimodal OCR/AI ingestion pipeline, editable catalog governance workflow, branded PDF/Excel/CSV/JSON export center, and frontend studio UI.",
         results:
-          "Implemented image/text-to-draft workflows and multi-format exports. No measured extraction accuracy, latency or turnaround reduction is claimed."
+          "Deployed live catalog directory, protected AI Studio, and Export Center supporting multi-template ReportLab PDFs, formula-safe CSVs, styled Excel workbooks, and JSON feeds."
       },
       techStackChips: [
         { name: "Python", icon: "FaPython", role: "Core Language" },
-        { name: "Pillow", icon: "FaPython", role: "Computer Vision" },
-        { name: "Prompt Eng", icon: "FaLightbulb", role: "LLM Pipeline" },
-        { name: "Flask", icon: "SiFlask", role: "REST Microservice" }
+        { name: "Flask", icon: "SiFlask", role: "Web & REST API" },
+        { name: "Google Gemini", icon: "SiGooglegemini", role: "Multimodal AI" },
+        { name: "OpenCV", icon: "SiOpencv", role: "Image Processing" },
+        { name: "Pillow", icon: "FaFilePdf", role: "OCR & PDF Export" }
       ],
-      technologies: ["Python", "Pillow", "Prompt Engineering", "Image Processing", "REST API", "AI"],
+      technologies: ["Python", "Flask", "Google Gemini", "Groq Vision", "OpenCV", "Pillow", "SQLite", "ReportLab PDF"],
       images: [
         {
           src: "/previews/product-catalog-home.png",
@@ -478,13 +516,13 @@ export const portfolioData = {
       series: "SUCHIT ORIGINALS",
       title: "ELECTRONOVA",
       shortTitle: "ElectroNova",
-      subtitle: "Full-Stack Electronics E-Commerce & Administrative Hub",
+      subtitle: "Full-Stack Electronics E-Commerce (ElectroMart / ElectroNova)",
       category: "Full Stack MERN",
-      badges: ["Full Stack", "MERN", "React", "Node.js"],
+      badges: ["Full Stack", "MERN", "Razorpay", "JWT Auth"],
       tagline:
-        "Full-stack electronics shopping platform with dynamic product catalog, cart management, and administrative portal.",
+        "Full-stack MERN electronics e-commerce platform with category discovery, wishlist, cart synchronization, Razorpay checkout, order tracking, and an admin control dashboard.",
       description:
-        "ElectroNova is an end-to-end full-stack e-commerce web application tailored for consumer electronics. Built with MongoDB, Express.js, React.js, and Node.js (MERN), it features dynamic inventory management, granular category filters, shopping cart synchronization, and an administrative control panel for real-time order and product updates.",
+        "ElectroNova (developed as ElectroMart during the Prinston Smart Engineers internship) is an end-to-end full-stack MERN e-commerce platform for consumer electronics. Built with React 19, Express.js, Node.js, and MongoDB Atlas, featuring Razorpay & Cash on Delivery checkout, JWT authentication, verified customer reviews, and an administrative control panel.",
       featured: true,
       hasDetailsPage: true,
       isVercelPublished: true,
@@ -493,39 +531,49 @@ export const portfolioData = {
       demoUrl: "https://project-suchitgoled-6118s-projects.vercel.app",
       liveUrl: "https://project-suchitgoled-6118s-projects.vercel.app",
       vercelHighlights: [
-        "Editorial Electronics Storefront (Audio, Workspace & Camera)",
-        "Department Navigation, Search, Cart & Wishlist Synchronization",
-        "Customer Support Portal, Seller Onboarding & Razorpay Checkout"
+        "Editorial Electronics Storefront, Search & Department Filters",
+        "Cart, Wishlist, Order Tracking & Razorpay / COD Checkout",
+        "JWT Auth, Helmet Security, Rate Limiting & Admin Dashboard"
       ],
       hudData: {
+        label: "Platform Architecture",
+        tag: "MERN STACK",
+        percentage: 100,
+        title: "Storefront + Admin",
+        trend: "Full CRUD",
         woundStatus: "Database: Connected",
         healingPercentage: 100,
-        temperature: "API: 200 OK",
-        phLevel: "Auth: JWT Valid",
+        temperature: "Razorpay + COD",
+        phLevel: "JWT + Helmet",
         status: "Demo",
-        trend: "Full CRUD"
+        metrics: [
+          { key: "Payments", val: "Razorpay + COD", icon: "payment" },
+          { key: "Security", val: "JWT + Helmet", icon: "shield" },
+          { key: "Database", val: "MongoDB Atlas", icon: "db", ok: true }
+        ]
       },
       tabs: {
         overview:
-          "A comprehensive full-stack e-commerce ecosystem built from scratch with the MERN stack during the 4-month Prinston Smart Engineers internship, providing robust customer storefront and admin controls.",
+          "A full-stack electronics e-commerce ecosystem built with the MERN stack during the 4-month Prinston Smart Engineers internship and subsequently hardened with editorial collection UI, Razorpay checkout verification, order tracking, and admin analytics.",
         problem:
-          "Electronics retail web apps require low latency filtering across multiple hardware specs, reliable cart management, atomic inventory checks, and administrative security.",
+          "Electronics retail platforms require fast multi-spec product discovery, reliable cart/wishlist synchronization, secure payment signature verification, and strict authorization across customer and admin routes.",
         solution:
-          "Constructed a clean Model-View-Controller architecture with Express and Node.js, indexed MongoDB document stores, and dynamic React components backed by JWT authorization.",
+          "Constructed a layered Express.js MVC/repository architecture with MongoDB Atlas & Mongoose, JWT authentication with bcrypt password hashing, timing-safe Razorpay HMAC verification (with COD fallback), Helmet security headers, and rate limiting.",
         architecture:
-          "React Single Page Application + Express.js REST API + MongoDB Atlas cloud database with Mongoose ORM + secure authentication middleware.",
+          "React 19 SPA (React Router 7 + Axios interceptors) · Node.js + Express.js REST API · MongoDB Atlas & Mongoose · Razorpay, Cloudinary & Nodemailer · Helmet, BOLA/IDOR guards & automated security tests.",
         myRole:
-          "Built full application stack: front-end UI state, shopping cart actions, backend CRUD routing, and administrative product inventory management.",
+          "Built the full-stack application: storefront UI, shopping cart and wishlist contexts, REST CRUD routes, Razorpay payment verification flow, email notifications, and admin management dashboard.",
         results:
-          "Successfully implemented end-to-end purchasing flows, responsive product catalogs, and immediate local cart feedback followed by server synchronization."
+          "Implemented end-to-end checkout, real-time order tracking, verified customer reviews, and automated backend security/integration tests covering auth, BOLA protection, and HMAC verification."
       },
       techStackChips: [
         { name: "React.js", icon: "FaReact", role: "Frontend UI" },
         { name: "Node.js", icon: "FaNodeJs", role: "Backend Runtime" },
-        { name: "Express.js", icon: "SiExpress", role: "API Framework" },
-        { name: "MongoDB", icon: "SiMongodb", role: "Document Database" }
+        { name: "Express.js", icon: "SiExpress", role: "REST API & Helmet" },
+        { name: "MongoDB", icon: "SiMongodb", role: "MongoDB Atlas" },
+        { name: "Razorpay", icon: "SiRazorpay", role: "Checkout Gateway" }
       ],
-      technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "JWT Auth", "CSS3"],
+      technologies: ["React 19", "Node.js", "Express.js", "MongoDB Atlas", "Razorpay", "JWT Auth", "Helmet", "Cloudinary"],
       images: [
         {
           src: "/previews/electronova-home.png",

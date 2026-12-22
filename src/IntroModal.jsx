@@ -20,20 +20,20 @@ export default function IntroModal({ isOpen, onClose }) {
       title: "02. FULL-STACK DEVELOPMENT",
       tagline: "Web Development Intern at DIGIKIT · Oct 2026 – Present",
       text: "Working on-site in Bengaluru with Next.js, React, TypeScript, Tailwind CSS, NestJS, Go, PostgreSQL, Redis, Python, Frappe and ERPNext. Developing dashboards, APIs, authentication, role-based access and business workflows.",
-      badge: "MERN STACK",
+      badge: "FULL-STACK & BACKEND",
       icon: "💻"
     },
     {
       title: "03. REVOLUTIONARY HEALTHCARE IoT",
-      tagline: "AI-Powered Smart Bandage (ICoICET 2026 Accepted)",
-      text: "Conceived and prototyped a non-invasive smart bandage using ZnO electrochemical sensors and ESP32 BLE telemetry to monitor chronic wounds in real time, detecting bacterial infection prior to sepsis.",
+      tagline: "AI-Powered Smart Bandage (IEEE ICoICET 2026)",
+      text: "Conceived and prototyped a non-invasive smart bandage using ZnO electrochemical sensors, ESP32 wireless telemetry, and CNN-based wound classification for real-time healing monitoring.",
       badge: "RESEARCH PAPER",
       icon: "🧬"
     },
     {
-      title: "04. AGENTIC AI & COMPUTER VISION",
-      tagline: "Promptathon IVIS Labs & LangGraph CRM",
-      text: "Building stateful LLM multi-agent graphs with LangGraph, OpenCV visual attribute extraction pipelines, and automated product cataloging solutions that reduce manual listing time by 70%.",
+      title: "04. AGENTIC AI & MULTIMODAL VISION",
+      tagline: "AI Pharmaceutical CRM & Product Catalog Studio",
+      text: "Building human-reviewable LangGraph + Groq LLM workflows for clinical CRM automation alongside Flask + OpenCV/Pillow + Google Gemini catalog generation with PDF/Excel exports.",
       badge: "AI & INNOVATION",
       icon: "🤖"
     }

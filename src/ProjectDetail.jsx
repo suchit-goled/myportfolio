@@ -24,7 +24,12 @@ import {
   FaCheck,
   FaChevronLeft,
   FaChevronRight,
-  FaExpand
+  FaExpand,
+  FaShieldAlt,
+  FaServer,
+  FaDatabase,
+  FaFilePdf,
+  FaCreditCard
 } from "react-icons/fa";
 import {
   SiTensorflow,
@@ -34,7 +39,11 @@ import {
   SiOpencv,
   SiMongodb,
   SiExpress,
-  SiCplusplus
+  SiCplusplus,
+  SiTypescript,
+  SiRedux,
+  SiGooglegemini,
+  SiRazorpay
 } from "react-icons/si";
 import { portfolioData } from "./data/portfolioData";
 import Navbar from "./Navbar";
@@ -115,10 +124,54 @@ export default function ProjectDetail({ explicitId }) {
         return <SiCplusplus className="tech-chip-icon text-cpp" />;
       case "Prompt Eng":
         return <FaLightbulb className="tech-chip-icon text-prompt" />;
+      case "TypeScript":
+        return <SiTypescript className="tech-chip-icon text-react" />;
+      case "Redux Toolkit":
+        return <SiRedux className="tech-chip-icon text-ai" />;
+      case "Google Gemini":
+        return <SiGooglegemini className="tech-chip-icon text-react" />;
+      case "Pillow":
+        return <FaFilePdf className="tech-chip-icon text-prompt" />;
+      case "Razorpay":
+        return <SiRazorpay className="tech-chip-icon text-node" />;
       default:
         return <FaMicrochip className="tech-chip-icon text-default" />;
     }
   };
+
+  const getHudMetricIcon = (iconType) => {
+    switch (iconType) {
+      case "temp":
+        return <FaThermometerHalf className="hud-inline-icon" />;
+      case "ph":
+        return <FaVial className="hud-inline-icon" />;
+      case "air":
+        return <FaSmog className="hud-inline-icon" />;
+      case "ai":
+        return <FaBrain className="hud-inline-icon" />;
+      case "server":
+        return <FaServer className="hud-inline-icon" />;
+      case "shield":
+        return <FaShieldAlt className="hud-inline-icon" />;
+      case "payment":
+        return <FaCreditCard className="hud-inline-icon" />;
+      case "db":
+        return <FaDatabase className="hud-inline-icon" />;
+      case "export":
+        return <FaFilePdf className="hud-inline-icon" />;
+      case "status":
+      default:
+        return <FaHeartbeat className="hud-inline-icon" />;
+    }
+  };
+
+  const hud = project.hudData || {};
+  const hudPercentage = typeof hud.percentage === "number" ? hud.percentage : (hud.healingPercentage ?? 78);
+  const hudMetrics = hud.metrics || [
+    { key: "Temperature", val: hud.temperature || "36.5 °C", icon: "temp" },
+    { key: "pH Level", val: hud.phLevel || "7.1", icon: "ph" },
+    { key: "Biomarker Status", val: hud.status || "Stable", icon: "status", ok: true }
+  ];
 
   const tabsList = [
     { id: "overview", label: "Overview" },
@@ -231,11 +284,11 @@ export default function ProjectDetail({ explicitId }) {
                 <div className="hud-overlay-tint" />
               </div>
 
-              {/* Holographic HUD Card Overlay (as shown in reference image) */}
+              {/* Holographic HUD Card Overlay */}
               <div className="holographic-telemetry-hud">
                 <div className="hud-header">
-                  <span className="hud-label">Telemetry Status</span>
-                  <span className="hud-live-tag">LIVE FEED</span>
+                  <span className="hud-label">{hud.label || "Telemetry Status"}</span>
+                  <span className="hud-live-tag">{hud.tag || "LIVE FEED"}</span>
                 </div>
 
                 <div className="hud-status-row">
@@ -247,52 +300,37 @@ export default function ProjectDetail({ explicitId }) {
                       />
                       <path
                         className="circle-fill"
-                        strokeDasharray={`${project.hudData?.healingPercentage || 78}, 100`}
+                        strokeDasharray={`${hudPercentage}, 100`}
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                     </svg>
                     <div className="circle-percentage">
-                      {project.hudData?.healingPercentage || 78}%
+                      {hudPercentage}%
                     </div>
                   </div>
                   <div className="hud-status-meta">
                     <span className="hud-status-title">
-                      {project.hudData?.woundStatus || "Healing (78%)"}
+                      {hud.title || hud.woundStatus || "Healing (78%)"}
                     </span>
                     <span className="hud-trend-pill">
-                      {project.hudData?.trend || "Stable Recovery"}
+                      {hud.trend || "Stable Recovery"}
                     </span>
                   </div>
                 </div>
 
-                {/* Telemetry metrics rows */}
+                {/* Telemetry / Architecture metrics rows */}
                 <div className="hud-data-grid">
-                  <div className="hud-metric-row">
-                    <span className="hud-metric-key">
-                      <FaThermometerHalf className="hud-inline-icon" /> Temperature
-                    </span>
-                    <span className="hud-metric-val">
-                      {project.hudData?.temperature || "36.5 °C"}
-                    </span>
-                  </div>
-
-                  <div className="hud-metric-row">
-                    <span className="hud-metric-key">
-                      <FaVial className="hud-inline-icon" /> pH Level
-                    </span>
-                    <span className="hud-metric-val">
-                      {project.hudData?.phLevel || "7.1"}
-                    </span>
-                  </div>
-
-                  <div className="hud-metric-row">
-                    <span className="hud-metric-key">
-                      <FaHeartbeat className="hud-inline-icon" /> Biomarker Status
-                    </span>
-                    <span className="hud-metric-val status-ok">
-                      <FaCheckCircle className="status-icon" /> {project.hudData?.status || "Stable"}
-                    </span>
-                  </div>
+                  {hudMetrics.map((m, idx) => (
+                    <div key={idx} className="hud-metric-row">
+                      <span className="hud-metric-key">
+                        {getHudMetricIcon(m.icon)} {m.key}
+                      </span>
+                      <span className={`hud-metric-val ${m.ok ? "status-ok" : ""}`}>
+                        {m.ok && <FaCheckCircle className="status-icon" />}
+                        {m.val}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
