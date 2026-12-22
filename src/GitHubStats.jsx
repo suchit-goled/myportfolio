@@ -41,7 +41,7 @@ function GitHubStats() {
       liveUrl: "https://pharmaceutical-crm-omega.vercel.app"
     },
     {
-      name: "myportfolio (SUCHIT ORIGINALS)",
+      name: "myportfolio (SUCHIT)",
       desc: "Personal developer portfolio engineered with React 19, Framer Motion, interactive project glimpses, and responsive dark-mode UI.",
       lang: "React / CSS3",
       tech: ["React 19", "Framer Motion", "Jest", "Vercel"],

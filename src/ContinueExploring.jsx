@@ -47,7 +47,11 @@ export default function ContinueExploring() {
         </div>
 
         {/* Carousel Track */}
-        <div className="exploring-carousel-track" ref={carouselRef}>
+        <div
+          className="exploring-carousel-track"
+          ref={carouselRef}
+          data-scroll-restore="exploring"
+        >
           {portfolioData.continueExploring.map((item) => (
             <button
               key={item.id}

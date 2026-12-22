@@ -1,6 +1,6 @@
 /* ==========================================================================
-   SUCHIT ORIGINALS — NETFLIX-INSPIRED CINEMATIC DESIGN SYSTEM
-   Platform Identity: SUCHIT ORIGINALS
+   SUCHIT — NETFLIX-INSPIRED CINEMATIC DESIGN SYSTEM
+   Platform Identity: SUCHIT
    Tagline: EVERY PROJECT HAS A STORY.
    ========================================================================== */
 
@@ -1482,7 +1482,7 @@ img {
 .color-vscode { color: #007acc; }
 
 /* ==========================================================================
-   PHASE 9 — SUCHIT ORIGINALS PROJECT SHOWCASE (STREAMING POSTERS)
+   PHASE 9 — SUCHIT PROJECT SHOWCASE (STREAMING POSTERS)
    ========================================================================== */
 
 .projects-streaming-section {
@@ -4525,5 +4525,44 @@ img {
     font-size: 0.72rem;
   }
 }
+
+/* ============================================================
+   SHARED-ELEMENT CARD-TO-PAGE TRANSITION HELPERS
+   ============================================================ */
+.project-detail-page {
+  background-color: transparent;
+}
+
+.detail-transition-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-main);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.project-detail-page .detail-main-container,
+.project-detail-page .netflix-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.projects-transition-transparent {
+  background-color: transparent !important;
+}
+
+.streaming-poster-card {
+  cursor: pointer;
+}
+
+.poster-card-morphing {
+  z-index: 30;
+  will-change: transform, opacity;
+}
+
+.detail-hud-wrapper {
+  will-change: transform;
+}
+
 
 

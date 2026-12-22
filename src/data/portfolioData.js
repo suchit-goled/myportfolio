@@ -1,8 +1,8 @@
 export const portfolioData = {
   branding: {
-    name: "SUCHIT ORIGINALS",
+    name: "SUCHIT",
     leadWord: "SUCHIT",
-    accentWord: "ORIGINALS",
+    accentWord: "",
     tagline: "EVERY PROJECT HAS A STORY.",
     seriesLabel: "THE SERIES",
     heroTitle: "SUCHIT GOLED",
@@ -66,7 +66,7 @@ export const portfolioData = {
       theme: "purple",
       icon: "users",
       jumpTo: "home",
-      pill: "Full Originals Tour"
+      pill: "Full Portfolio Tour"
     }
   ],
 
@@ -219,7 +219,7 @@ export const portfolioData = {
     {
       id: "ai-smart-bandage",
       episode: "S01 E01",
-      series: "SUCHIT ORIGINALS",
+      series: "SUCHIT",
       title: "AI-POWERED SMART BANDAGE",
       shortTitle: "Smart Bandage",
       subtitle: "Real-Time Wound Monitoring & CNN Classification",
@@ -292,7 +292,7 @@ export const portfolioData = {
     {
       id: "smart-inhaler",
       episode: "S01 E02",
-      series: "SUCHIT ORIGINALS",
+      series: "SUCHIT",
       title: "SMART INHALER SYSTEM",
       shortTitle: "Smart Inhaler",
       subtitle: "Urban Air Quality Detection & Emergency Geolocation",
@@ -354,7 +354,7 @@ export const portfolioData = {
     {
       id: "pharma-crm",
       episode: "S01 E03",
-      series: "SUCHIT ORIGINALS",
+      series: "SUCHIT",
       title: "PHARMACEUTICAL CRM",
       shortTitle: "Pharma CRM",
       subtitle: "AI-Assisted Clinical Detailing & Role-Based Workflows",
@@ -426,7 +426,7 @@ export const portfolioData = {
     {
       id: "product-catalog",
       episode: "S01 E04",
-      series: "SUCHIT ORIGINALS",
+      series: "SUCHIT",
       title: "PRODUCT CATALOG GENERATOR",
       shortTitle: "Catalog Generator",
       subtitle: "Multimodal AI Cataloging, OCR & Multi-Format Publishing",
@@ -513,7 +513,7 @@ export const portfolioData = {
     {
       id: "electronova",
       episode: "S01 E05",
-      series: "SUCHIT ORIGINALS",
+      series: "SUCHIT",
       title: "ELECTRONOVA",
       shortTitle: "ElectroNova",
       subtitle: "Full-Stack Electronics E-Commerce (ElectroMart / ElectroNova)",

@@ -2,9 +2,11 @@ import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { FaTrophy, FaBriefcase, FaStar, FaMicrochip, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { portfolioData } from "./data/portfolioData";
+import { useProjectTransition } from "./ProjectTransitionContext";
 
 export default function TopMoments() {
   const carouselRef = useRef(null);
+  const { navigateToProject } = useProjectTransition();
 
   const scroll = (direction) => {
     if (carouselRef.current) {
@@ -55,7 +57,11 @@ export default function TopMoments() {
         </div>
 
         {/* Moments Cards Track */}
-        <div className="moments-carousel-track" ref={carouselRef}>
+        <div
+          className="moments-carousel-track"
+          ref={carouselRef}
+          data-scroll-restore="moments"
+        >
           {portfolioData.topMoments.map((moment) => {
             const isInternalLink = moment.link.startsWith("/");
             return (
@@ -75,7 +81,14 @@ export default function TopMoments() {
 
                   {/* Card Action Link */}
                   {isInternalLink ? (
-                    <Link to={moment.link} className="moment-card-cta">
+                    <Link
+                      to={moment.link}
+                      className="moment-card-cta"
+                      onClick={(e) => {
+                        const projId = moment.link.replace("/project/", "");
+                        navigateToProject(projId, e, false);
+                      }}
+                    >
                       Explore Case Study →
                     </Link>
                   ) : (

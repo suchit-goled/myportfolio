@@ -1,12 +1,37 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
+import { AnimatePresence, LayoutGroup, MotionConfig } from "framer-motion";
 import Home from "./Home";
 import Certificates from "./Certificates";
 import GitHubStats from "./GitHubStats";
 import ProjectDetail from "./ProjectDetail";
 import NotFound from "./NotFound";
+import { ProjectTransitionProvider } from "./ProjectTransitionContext";
 import "./App.css";
+
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <LayoutGroup>
+      <AnimatePresence initial={false}>
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home />} />
+          <Route path="/certificates" element={<Certificates />} />
+          <Route path="/github" element={<GitHubStats />} />
+          <Route path="/project/:projectId" element={<ProjectDetail />} />
+          <Route path="/project/ai-smart-bandage" element={<ProjectDetail explicitId="ai-smart-bandage" />} />
+          <Route path="/project/electronova" element={<ProjectDetail explicitId="electronova" />} />
+          <Route path="/project/product-catalog" element={<ProjectDetail explicitId="product-catalog" />} />
+          <Route path="/project/smart-inhaler" element={<ProjectDetail explicitId="smart-inhaler" />} />
+          <Route path="/project/pharma-crm" element={<ProjectDetail explicitId="pharma-crm" />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </AnimatePresence>
+    </LayoutGroup>
+  );
+}
 
 function App() {
   const [hasPointer, setHasPointer] = useState(false);
@@ -59,24 +84,15 @@ function App() {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {hasPointer && <div id="cursor-dot" aria-hidden="true"></div>}
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/certificates" element={<Certificates />} />
-          <Route path="/github" element={<GitHubStats />} />
-          <Route path="/project/:projectId" element={<ProjectDetail />} />
-          <Route path="/project/ai-smart-bandage" element={<ProjectDetail explicitId="ai-smart-bandage" />} />
-          <Route path="/project/electronova" element={<ProjectDetail explicitId="electronova" />} />
-          <Route path="/project/product-catalog" element={<ProjectDetail explicitId="product-catalog" />} />
-          <Route path="/project/smart-inhaler" element={<ProjectDetail explicitId="smart-inhaler" />} />
-          <Route path="/project/pharma-crm" element={<ProjectDetail explicitId="pharma-crm" />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <ProjectTransitionProvider>
+          <AnimatedRoutes />
+        </ProjectTransitionProvider>
       </BrowserRouter>
       <Analytics />
-    </>
+    </MotionConfig>
   );
 }
 

@@ -72,7 +72,6 @@ export default function Navbar({ currentProfile, onOpenProfileModal }) {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
             <span className="brand-netflix-lead">SUCHIT</span>
-            <span className="brand-netflix-accent">ORIGINALS</span>
           </Link>
 
           {/* Desktop Navigation Links */}
@@ -199,7 +198,6 @@ export default function Navbar({ currentProfile, onOpenProfileModal }) {
           <div className="mobile-menu-drawer" role="dialog" aria-modal="true">
             <div className="mobile-menu-header">
               <span className="brand-netflix-lead">SUCHIT</span>
-              <span className="brand-netflix-accent">ORIGINALS</span>
               <button
                 type="button"
                 className="mobile-close-btn"

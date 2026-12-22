@@ -98,7 +98,7 @@ export default function SearchModal({ isOpen, onClose }) {
         <div className="search-modal-body">
           {cleanQ === "" ? (
             <div className="search-empty-state">
-              <p className="search-hint-lead">Search SUCHIT ORIGINALS catalogue</p>
+              <p className="search-hint-lead">Search SUCHIT catalogue</p>
               <div className="search-quick-tags">
                 <span className="quick-tag-label">Try searching:</span>
                 {["Smart Bandage", "LangGraph", "Gemini", "Razorpay", "ESP32", "Next.js"].map(

@@ -27,7 +27,9 @@ export default function Footer() {
           <div className="footer-brand-box">
             <div className="footer-logo">
               <span className="brand-netflix-lead">{branding.leadWord}</span>
-              <span className="brand-netflix-accent">{branding.accentWord}</span>
+              {branding.accentWord && (
+                <span className="brand-netflix-accent">{branding.accentWord}</span>
+              )}
             </div>
             <p className="footer-tagline-text">{branding.tagline}</p>
             <p className="footer-bio-summary">
@@ -66,7 +68,7 @@ export default function Footer() {
 
           {/* Quick Links Column */}
           <div className="footer-nav-col">
-            <h4 className="footer-col-title">ORIGINALS CATALOGUE</h4>
+            <h4 className="footer-col-title">PROJECT CATALOGUE</h4>
             <ul className="footer-links-list">
               <li>
                 <button type="button" onClick={() => handleNavClick("home")}>
@@ -144,7 +146,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="footer-bottom-bar">
           <p className="footer-copyright">
-            © {new Date().getFullYear()} Suchit Goled · SUCHIT ORIGINALS. All rights reserved.
+            © {new Date().getFullYear()} Suchit Goled · SUCHIT. All rights reserved.
           </p>
 
           <button

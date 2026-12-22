@@ -2,9 +2,11 @@ import React, { useRef } from "react";
 import { Link } from "react-router-dom";
 import { FaPlay, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { portfolioData } from "./data/portfolioData";
+import { useProjectTransition } from "./ProjectTransitionContext";
 
 export default function MyJourney() {
   const trackRef = useRef(null);
+  const { navigateToProject } = useProjectTransition();
 
   const scroll = (direction) => {
     if (trackRef.current) {
@@ -115,7 +117,11 @@ export default function MyJourney() {
         </div>
 
         {/* Journey Cards Carousel */}
-        <div className="journey-carousel-track" ref={trackRef}>
+        <div
+          className="journey-carousel-track"
+          ref={trackRef}
+          data-scroll-restore="journey"
+        >
           {portfolioData.journeyCards.map((card, idx) => (
             <div key={idx} className={`journey-card theme-${card.theme}`}>
               <div className="journey-card-top">
@@ -143,6 +149,7 @@ export default function MyJourney() {
                   to={`/project/${card.projectId}`}
                   className="journey-explore-btn"
                   aria-label={`Explore ${card.title} project`}
+                  onClick={(e) => navigateToProject(card.projectId, e, false)}
                 >
                   <span className="btn-label">Explore Case Study</span>
                   <span className="journey-play-pill" aria-hidden="true">

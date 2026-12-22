@@ -1,14 +1,17 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import App from './App';
 
-describe('SUCHIT ORIGINALS Netflix-Inspired Portfolio Tests', () => {
+describe('SUCHIT Netflix-Inspired Portfolio Tests', () => {
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
   });
 
-  test('renders Who is Watching profile selection screen on first load', () => {
+  test('renders Who is Watching profile selection screen on first load without Originals branding', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: /who's watching\?/i })).toBeInTheDocument();
+    expect(screen.getByText(/^suchit$/i)).toBeInTheDocument();
+    expect(screen.queryByText(/originals/i)).not.toBeInTheDocument();
     expect(screen.getAllByText(/recruiter/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/developer/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/explorer/i).length).toBeGreaterThan(0);
@@ -20,8 +23,9 @@ describe('SUCHIT ORIGINALS Netflix-Inspired Portfolio Tests', () => {
     localStorage.setItem('suchit_netflix_profile', 'everyone');
     render(<App />);
 
-    // Check Hero and Brand
-    expect(screen.getAllByText(/suchit originals/i).length).toBeGreaterThan(0);
+    // Check Hero and Brand (no Originals branding anywhere)
+    expect(screen.getAllByText(/^suchit$/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/originals/i)).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: /suchit goled/i })).toBeInTheDocument();
     expect(screen.getAllByText(/the series/i).length).toBeGreaterThan(0);
 
@@ -67,5 +71,33 @@ describe('SUCHIT ORIGINALS Netflix-Inspired Portfolio Tests', () => {
     fireEvent.click(continueBtn);
 
     expect(screen.getByRole('heading', { level: 1, name: /suchit goled/i })).toBeInTheDocument();
+  });
+
+  test('navigates forward from project card to detail page and back while preserving profile and scroll', () => {
+    localStorage.setItem('suchit_netflix_profile', 'developer');
+    window.history.pushState({}, '', '/');
+    render(<App />);
+
+    // Simulate user scrolling to the project section before clicking ElectroNova
+    Object.defineProperty(window, 'scrollY', { value: 1850, writable: true, configurable: true });
+    const electronovaHeading = screen.getByRole('heading', { level: 3, name: /^electronova$/i });
+    const card = electronovaHeading.closest('.streaming-poster-card');
+    expect(card).toBeInTheDocument();
+
+    // Forward click (plus rapid duplicate click which must not break navigation)
+    fireEvent.click(card);
+    fireEvent.click(card);
+
+    expect(window.location.pathname).toBe('/project/electronova');
+    expect(screen.getByRole('heading', { level: 1, name: /^electronova$/i })).toBeInTheDocument();
+    expect(screen.queryByText(/originals/i)).not.toBeInTheDocument();
+
+    // Reverse click back to homepage
+    const backBtn = screen.getByRole('button', { name: /back to projects/i });
+    fireEvent.click(backBtn);
+
+    expect(window.location.pathname).toBe('/');
+    expect(screen.getByRole('heading', { level: 1, name: /suchit goled/i })).toBeInTheDocument();
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 1850);
   });
 });

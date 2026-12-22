@@ -56,5 +56,7 @@ describe('Project Detail Page Tests', () => {
     expect(screen.getAllByText(/langgraph \+ groq/i).length).toBeGreaterThan(0);
     const visitLink = screen.getByRole('link', { name: /visit live website/i });
     expect(visitLink).toHaveAttribute('href', 'https://pharmaceutical-crm-omega.vercel.app');
+    expect(screen.getAllByText(/^suchit$/i).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/originals/i)).not.toBeInTheDocument();
   });
 });

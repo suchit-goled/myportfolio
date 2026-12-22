@@ -61,7 +61,6 @@ export default function IntroModal({ isOpen, onClose }) {
         <div className="intro-modal-header">
           <div className="intro-brand-row">
             <span className="brand-netflix-lead">SUCHIT</span>
-            <span className="brand-netflix-accent">ORIGINALS</span>
             <span className="intro-tag-pill">PILOT INTRO</span>
           </div>
           <div className="intro-ctrls">

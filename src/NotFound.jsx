@@ -11,7 +11,6 @@ export default function NotFound() {
         {/* Brand */}
         <Link to="/" className="navbar-brand-netflix not-found-brand">
           <span className="brand-netflix-lead">SUCHIT</span>
-          <span className="brand-netflix-accent">ORIGINALS</span>
         </Link>
 
         {/* 404 Glitch Badge */}
@@ -37,7 +36,7 @@ export default function NotFound() {
           </Link>
           <Link to="/#projects" className="netflix-btn-secondary not-found-btn">
             <FaFolderOpen />
-            <span>Browse Originals & Projects</span>
+            <span>Browse Projects</span>
           </Link>
           <Link to="/certificates" className="netflix-btn-secondary not-found-btn">
             <FaCertificate />

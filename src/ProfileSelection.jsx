@@ -39,7 +39,6 @@ export default function ProfileSelection({ onSelectProfile, onClose, initialProf
         {/* Brand Header */}
         <div className="profile-brand">
           <span className="brand-netflix-lead">SUCHIT</span>
-          <span className="brand-netflix-accent">ORIGINALS</span>
         </div>
 
         {/* Heading */}

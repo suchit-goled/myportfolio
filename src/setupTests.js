@@ -10,18 +10,19 @@ if (typeof global.TextDecoder === 'undefined') {
 }
 
 // Window matchMedia mock for framer-motion and responsive components
+// Plain function (not jest.fn) so react-scripts resetMocks: true never clears its return value
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
-  value: jest.fn().mockImplementation((query) => ({
+  value: (query) => ({
     matches: false,
     media: query,
     onchange: null,
-    addListener: jest.fn(),
-    removeListener: jest.fn(),
-    addEventListener: jest.fn(),
-    removeEventListener: jest.fn(),
-    dispatchEvent: jest.fn(),
-  })),
+    addListener: () => {},
+    removeListener: () => {},
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    dispatchEvent: () => false,
+  }),
 });
 
 // IntersectionObserver mock for Framer Motion viewport triggers

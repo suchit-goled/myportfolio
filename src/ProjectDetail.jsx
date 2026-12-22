@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import React, { useState, useEffect, useLayoutEffect } from "react";
+import { useParams } from "react-router-dom";
+import { motion, useIsPresent, useReducedMotion } from "framer-motion";
 import {
   FaArrowLeft,
   FaPlay,
@@ -48,10 +49,24 @@ import {
 import { portfolioData } from "./data/portfolioData";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import {
+  useProjectTransition,
+  setInstantWindowScroll,
+  SHARED_LAYOUT_TRANSITION
+} from "./ProjectTransitionContext";
 
 export default function ProjectDetail({ explicitId }) {
   const { projectId } = useParams();
-  const navigate = useNavigate();
+  const isPresent = useIsPresent();
+  const prefersReducedMotion = useReducedMotion();
+  const {
+    transitionMode,
+    setTransitionMode,
+    snapshotRef,
+    updateLiveDetailScroll,
+    navigateBackToHome
+  } = useProjectTransition();
+
   const activeId = explicitId || projectId || "ai-smart-bandage";
   const [activeTab, setActiveTab] = useState("overview");
   const [demoModalOpen, setDemoModalOpen] = useState(false);
@@ -59,11 +74,32 @@ export default function ProjectDetail({ explicitId }) {
   const [activePreviewIdx, setActivePreviewIdx] = useState(0);
   const [copiedUrl, setCopiedUrl] = useState(false);
 
+  // Instant scroll to top synchronously before paint so layoutId hero rect is accurate
+  useLayoutEffect(() => {
+    if (!isPresent) return;
+    setInstantWindowScroll(0);
+  }, [activeId, isPresent]);
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
     setActivePreviewIdx(0);
     setCopiedUrl(false);
   }, [activeId]);
+
+  useEffect(() => {
+    if (!isPresent) return;
+    const onScroll = () => updateLiveDetailScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isPresent, updateLiveDetailScroll]);
+
+  useEffect(() => {
+    if (transitionMode === "forward" && isPresent) {
+      const timer = setTimeout(() => {
+        setTransitionMode("none");
+      }, 650);
+      return () => clearTimeout(timer);
+    }
+  }, [transitionMode, isPresent, setTransitionMode]);
 
   const project =
     portfolioData.projects.find((p) => p.id === activeId) ||
@@ -182,54 +218,123 @@ export default function ProjectDetail({ explicitId }) {
     { id: "results", label: "Results" }
   ];
 
+  const isExitingDetail = !isPresent;
+  const cameFromCard = transitionMode === "forward" && snapshotRef.current.cameFromCard;
+  const baseDelay = prefersReducedMotion ? 0 : cameFromCard ? 0.34 : 0.04;
+  const stepDelay = prefersReducedMotion ? 0 : 0.075;
+
+  const seqTransition = (stepIndex) =>
+    prefersReducedMotion
+      ? { duration: 0.01 }
+      : isExitingDetail
+        ? { duration: 0.2, ease: [0.4, 0, 1, 1] }
+        : { duration: 0.36, delay: baseDelay + stepIndex * stepDelay, ease: [0.22, 1, 0.36, 1] };
+
+  const seqInitial = prefersReducedMotion
+    ? false
+    : { opacity: 0, y: 16 };
+
+  const seqAnimate = (stepIndex) => ({
+    opacity: isExitingDetail ? 0 : 1,
+    y: isExitingDetail ? 8 : 0,
+    transition: seqTransition(stepIndex)
+  });
+
+  const detailPageStyle = isExitingDetail
+    ? {
+        position: "fixed",
+        top: `-${snapshotRef.current.detailScrollY || 0}px`,
+        left: 0,
+        right: 0,
+        width: "100%",
+        zIndex: 15,
+        pointerEvents: "none"
+      }
+    : { position: "relative", zIndex: 20 };
+
   return (
-    <div className="project-detail-page">
-      <Navbar />
+    <div
+      className={`project-detail-page ${isExitingDetail ? "detail-exiting" : ""}`}
+      style={detailPageStyle}
+    >
+      <motion.div
+        className="detail-transition-backdrop"
+        aria-hidden="true"
+        initial={prefersReducedMotion ? false : { opacity: 0 }}
+        animate={{ opacity: isExitingDetail ? 0 : 1 }}
+        transition={{ duration: prefersReducedMotion ? 0.01 : isExitingDetail ? 0.26 : 0.38 }}
+      />
+
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0 }}
+        animate={{ opacity: isExitingDetail ? 0 : 1 }}
+        transition={{ duration: prefersReducedMotion ? 0.01 : 0.25 }}
+      >
+        <Navbar />
+      </motion.div>
 
       <main className="detail-main-container">
         {/* Top Breadcrumb */}
-        <div className="detail-breadcrumb-row">
+        <motion.div
+          className="detail-breadcrumb-row"
+          initial={seqInitial}
+          animate={seqAnimate(0)}
+        >
           <button
             type="button"
             className="back-to-projects-btn"
-            onClick={() => navigate("/#projects")}
+            onClick={() => navigateBackToHome(project.id)}
           >
             <FaArrowLeft className="back-arrow" />
             <span>Back to Projects</span>
           </button>
-        </div>
+        </motion.div>
 
         {/* Hero Showcase Area */}
         <section className="detail-hero-section">
           {/* Left Column: Metadata & Details */}
           <div className="detail-text-column">
-            {/* Episode Series Tag */}
-            <div className="detail-series-tag">
-              <span className="series-name">{project.series || "SUCHIT ORIGINALS"}</span>
-              <span className="separator">|</span>
-              <span className="episode-code">{project.episode}</span>
-            </div>
+            {/* Step 1: Series Tag & Project Title */}
+            <motion.div initial={seqInitial} animate={seqAnimate(0)}>
+              <div className="detail-series-tag">
+                <span className="series-name">{project.series || "SUCHIT"}</span>
+                <span className="separator">|</span>
+                <span className="episode-code">{project.episode}</span>
+              </div>
 
-            {/* Main Title */}
-            <h1 className="detail-project-title">{project.title}</h1>
+              <h1 className="detail-project-title">{project.title}</h1>
 
-            {/* Subtitle */}
-            <h2 className="detail-project-subtitle">{project.subtitle}</h2>
+              <h2 className="detail-project-subtitle">{project.subtitle}</h2>
+            </motion.div>
 
-            {/* Badges */}
-            <div className="detail-badges-row">
+            {/* Step 3: Technology stack badges (above description in visual layout, staggered after description) */}
+            <motion.div
+              className="detail-badges-row"
+              initial={seqInitial}
+              animate={seqAnimate(2)}
+            >
               {project.badges.map((badge, idx) => (
                 <span key={idx} className="detail-badge-pill">
                   {badge}
                 </span>
               ))}
-            </div>
+            </motion.div>
 
-            {/* Tagline Description */}
-            <p className="detail-description-lead">{project.tagline}</p>
+            {/* Step 2: Description */}
+            <motion.p
+              className="detail-description-lead"
+              initial={seqInitial}
+              animate={seqAnimate(1)}
+            >
+              {project.tagline}
+            </motion.p>
 
-            {/* Action Buttons matching reference image */}
-            <div className="detail-actions-row">
+            {/* Step 4: Action Buttons */}
+            <motion.div
+              className="detail-actions-row"
+              initial={seqInitial}
+              animate={seqAnimate(3)}
+            >
               {project.liveUrl ? (
                 <a
                   href={project.liveUrl}
@@ -249,7 +354,7 @@ export default function ProjectDetail({ explicitId }) {
                 onClick={() => setDemoModalOpen(true)}
               >
                 <FaPlay className="btn-icon" />
-                <span>{project.liveUrl ? "Watch Demo" : "Watch Demo"}</span>
+                <span>Watch Demo</span>
               </button>
 
               {project.github && (
@@ -263,29 +368,44 @@ export default function ProjectDetail({ explicitId }) {
                   <span>View Code</span>
                 </a>
               )}
-            </div>
+            </motion.div>
           </div>
 
-          {/* Right Column: Futuristic Telemetry HUD Graphic (matching bottom-left reference screenshot) */}
+          {/* Right Column: Shared-Element Hero Banner & Telemetry HUD */}
           <div className="detail-visual-column">
-            <div className="detail-hud-wrapper">
+            <motion.div
+              layoutId={prefersReducedMotion ? undefined : `project-card-${project.id}`}
+              className="detail-hud-wrapper"
+              transition={prefersReducedMotion ? { duration: 0.01 } : SHARED_LAYOUT_TRANSITION}
+            >
               {/* Background Bandage / Circuit Imagery */}
               <div className="hud-backdrop-container">
                 {project.images && project.images.length > 0 ? (
-                  <img
+                  <motion.img
+                    layoutId={prefersReducedMotion ? undefined : `project-image-${project.id}`}
                     src={process.env.PUBLIC_URL + project.images[0].src}
                     alt={project.title}
                     className="hud-base-image"
-                    loading="lazy"
+                    loading="eager"
+                    transition={prefersReducedMotion ? { duration: 0.01 } : SHARED_LAYOUT_TRANSITION}
                   />
                 ) : (
                   <div className="hud-circuit-placeholder" />
                 )}
-                <div className="hud-overlay-tint" />
+                <motion.div
+                  className="hud-overlay-tint"
+                  initial={prefersReducedMotion ? false : { opacity: 0 }}
+                  animate={{ opacity: isExitingDetail ? 0 : 1 }}
+                  transition={{ duration: prefersReducedMotion ? 0.01 : 0.35 }}
+                />
               </div>
 
               {/* Holographic HUD Card Overlay */}
-              <div className="holographic-telemetry-hud">
+              <motion.div
+                className="holographic-telemetry-hud"
+                initial={seqInitial}
+                animate={seqAnimate(4)}
+              >
                 <div className="hud-header">
                   <span className="hud-label">{hud.label || "Telemetry Status"}</span>
                   <span className="hud-live-tag">{hud.tag || "LIVE FEED"}</span>
@@ -332,10 +452,16 @@ export default function ProjectDetail({ explicitId }) {
                     </div>
                   ))}
                 </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </section>
+
+        {/* Step 5: Remaining Project Content */}
+        <motion.div
+          initial={seqInitial}
+          animate={seqAnimate(4)}
+        >
 
         {/* Live Vercel Website Glimpse & Link Showcase */}
         {project.liveUrl && (
@@ -598,6 +724,7 @@ export default function ProjectDetail({ explicitId }) {
             </div>
           </section>
         )}
+        </motion.div>
       </main>
 
       {/* Interactive Watch Demo / Website Glimpse Modal */}
@@ -752,7 +879,13 @@ export default function ProjectDetail({ explicitId }) {
         </div>
       )}
 
-      <Footer />
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0 }}
+        animate={{ opacity: isExitingDetail ? 0 : 1 }}
+        transition={seqTransition(4)}
+      >
+        <Footer />
+      </motion.div>
     </div>
   );
 }
