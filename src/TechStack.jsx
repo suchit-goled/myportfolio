@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { animate, stagger } from "animejs";
 import {
   FaReact,
   FaNodeJs,
@@ -29,8 +30,123 @@ import {
 import { VscVscode } from "react-icons/vsc";
 import { portfolioData } from "./data/portfolioData";
 
+const prefersReducedMotionNow = () => {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  try {
+    return Boolean(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  } catch (e) {
+    return false;
+  }
+};
+
 export default function TechStack() {
   const [activeCategory, setActiveCategory] = useState("all");
+  const [inView, setInView] = useState(false);
+  const [filterChanged, setFilterChanged] = useState(false);
+  const sectionRef = useRef(null);
+  const shelvesRef = useRef(null);
+
+  // Observe when Skills section enters the viewport to trigger Anime.js wave
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // Anime.js: staggered domino-wave entrance on scroll & radial center-out reveal on filter switch
+  useEffect(() => {
+    if (prefersReducedMotionNow()) return;
+    if (!inView && !filterChanged) return;
+
+    const container = shelvesRef.current;
+    if (!container) return;
+
+    const shelves = container.querySelectorAll(".skill-category-shelf");
+    const cards = container.querySelectorAll(".skill-item-card");
+    const lines = container.querySelectorAll(".category-shelf-accent-line");
+    const running = [];
+
+    if (shelves.length) {
+      running.push(
+        animate(shelves, {
+          opacity: [0.35, 1],
+          translateY: [22, 0],
+          duration: 460,
+          delay: stagger(70),
+          ease: "outCubic"
+        })
+      );
+    }
+
+    if (lines.length) {
+      running.push(
+        animate(lines, {
+          scaleX: [0, 1],
+          duration: 620,
+          delay: stagger(80),
+          ease: "outExpo"
+        })
+      );
+    }
+
+    if (cards.length) {
+      running.push(
+        animate(cards, {
+          opacity: [0, 1],
+          translateY: [filterChanged ? 20 : 28, 0],
+          scale: [filterChanged ? 0.86 : 0.92, 1],
+          delay: stagger(filterChanged ? 34 : 38, {
+            from: filterChanged ? "center" : "first"
+          }),
+          duration: filterChanged ? 500 : 560,
+          ease: "outBack(1.35)"
+        })
+      );
+    }
+
+    return () => {
+      running.forEach((anim) => {
+        if (anim && typeof anim.cancel === "function") {
+          anim.cancel();
+        }
+      });
+    };
+  }, [activeCategory, inView, filterChanged]);
+
+  // Anime.js: tactile elastic icon pop when hovering an individual skill card
+  const handleCardHover = (e) => {
+    if (prefersReducedMotionNow()) return;
+    const iconBox = e.currentTarget.querySelector(".skill-icon-box");
+    if (!iconBox) return;
+
+    animate(iconBox, {
+      scale: [1, 1.24, 1.08],
+      rotate: [0, -10, 4, 0],
+      duration: 520,
+      ease: "outElastic(1, 0.55)"
+    });
+  };
+
+  const handleCategorySelect = (categoryId) => {
+    if (categoryId === activeCategory) return;
+    setFilterChanged(true);
+    setActiveCategory(categoryId);
+  };
 
   const getTechIcon = (iconName) => {
     switch (iconName) {
@@ -96,7 +212,12 @@ export default function TechStack() {
       : categories.filter((c) => c.id === activeCategory);
 
   return (
-    <section id="skills" className="tech-stack-netflix-section" aria-labelledby="skills-heading">
+    <section
+      id="skills"
+      ref={sectionRef}
+      className="tech-stack-netflix-section"
+      aria-labelledby="skills-heading"
+    >
       <div className="section-container">
         <div className="skills-header-row">
           <div>
@@ -113,7 +234,7 @@ export default function TechStack() {
             <button
               type="button"
               className={`filter-pill-btn ${activeCategory === "all" ? "active" : ""}`}
-              onClick={() => setActiveCategory("all")}
+              onClick={() => handleCategorySelect("all")}
               role="tab"
               aria-selected={activeCategory === "all"}
             >
@@ -124,28 +245,36 @@ export default function TechStack() {
                 key={cat.id}
                 type="button"
                 className={`filter-pill-btn ${activeCategory === cat.id ? "active" : ""}`}
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={() => handleCategorySelect(cat.id)}
                 role="tab"
                 aria-selected={activeCategory === cat.id}
               >
-                {cat.title.replace(" Development", "").replace(" & Storage", "").replace(" & Machine Learning", "")}
+                {cat.title
+                  .replace(" Development", "")
+                  .replace(" & Storage", "")
+                  .replace(" & Machine Learning", "")}
               </button>
             ))}
           </div>
         </div>
 
-        {/* Categories Shelves */}
-        <div className="skills-shelves-container">
+        {/* Categories Shelves — Anime.js staggered wave & center-out filter transitions */}
+        <div className="skills-shelves-container" ref={shelvesRef}>
           {filteredCategories.map((category) => (
             <div key={category.id} className="skill-category-shelf">
               <div className="category-shelf-header">
                 <h3 className="category-shelf-title">{category.title}</h3>
                 <span className="category-shelf-count">{category.items.length} Technologies</span>
+                <span className="category-shelf-accent-line" aria-hidden="true" />
               </div>
 
               <div className="skill-cards-grid">
                 {category.items.map((skill, sIdx) => (
-                  <div key={sIdx} className="skill-item-card">
+                  <div
+                    key={`${category.id}-${skill.name}-${sIdx}`}
+                    className="skill-item-card"
+                    onMouseEnter={handleCardHover}
+                  >
                     <div className="skill-icon-box">{getTechIcon(skill.icon)}</div>
                     <div className="skill-info-box">
                       <div className="skill-name-row">

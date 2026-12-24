@@ -8,6 +8,7 @@ import GitHubStats from "./GitHubStats";
 import ProjectDetail from "./ProjectDetail";
 import NotFound from "./NotFound";
 import { ProjectTransitionProvider } from "./ProjectTransitionContext";
+import ProjectWorldPortal from "./ProjectWorldPortal";
 import "./App.css";
 
 function AnimatedRoutes() {
@@ -88,6 +89,7 @@ function App() {
       {hasPointer && <div id="cursor-dot" aria-hidden="true"></div>}
       <BrowserRouter>
         <ProjectTransitionProvider>
+          <ProjectWorldPortal />
           <AnimatedRoutes />
         </ProjectTransitionProvider>
       </BrowserRouter>

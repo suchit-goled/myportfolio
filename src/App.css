@@ -282,33 +282,200 @@ img {
 }
 
 .profile-card {
+  --mx: 50%;
+  --my: 50%;
+  --role-accent: var(--primary-red);
+  --role-glow: rgba(229, 9, 20, 0.32);
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 30px 20px;
+  padding: 30px 20px 26px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   position: relative;
+  overflow: hidden;
   cursor: pointer;
-  transition: all 0.25s ease-in-out;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
-.profile-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+.profile-card.profile-red {
+  --role-accent: #ff4d4d;
+  --role-glow: rgba(229, 9, 20, 0.38);
+}
+
+.profile-card.profile-cyan {
+  --role-accent: #00d2ff;
+  --role-glow: rgba(0, 210, 255, 0.34);
+}
+
+.profile-card.profile-teal {
+  --role-accent: #2dd4bf;
+  --role-glow: rgba(45, 212, 191, 0.34);
+}
+
+.profile-card.profile-purple {
+  --role-accent: #c084fc;
+  --role-glow: rgba(192, 132, 252, 0.34);
+}
+
+.profile-card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--mx) var(--my),
+    var(--role-glow) 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    transparent 68%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.profile-card-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  border: 1px solid transparent;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profile-card:hover,
+.profile-card.is-hovered {
+  border-color: var(--role-accent);
+  background-color: var(--bg-card);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 28px var(--role-glow);
+}
+
+.profile-card:hover .profile-card-sheen,
+.profile-card.is-hovered .profile-card-sheen {
+  opacity: 1;
+}
+
+.profile-card:hover .profile-card-ring,
+.profile-card.is-hovered .profile-card-ring {
+  border-color: var(--role-accent);
+  box-shadow: inset 0 0 22px var(--role-glow);
 }
 
 .profile-card.selected {
   background-color: var(--bg-card);
-  border-color: var(--primary-red);
-  box-shadow: 0 0 25px var(--primary-red-glow), 0 8px 30px rgba(0, 0, 0, 0.6);
+  border-color: var(--role-accent);
+  box-shadow: 0 0 25px var(--role-glow), 0 8px 30px rgba(0, 0, 0, 0.6);
 }
 
 .profile-card.selected.profile-red {
   border-color: var(--primary-red);
+}
+
+.profile-enter-hint {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--role-accent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.profile-card:hover .profile-enter-hint,
+.profile-card.is-hovered .profile-enter-hint,
+.profile-card:focus-visible .profile-enter-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Role Dive-In Portal Overlay (Framer Motion) */
+.home-role-diving {
+  overflow-x: hidden;
+}
+
+.role-dive-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1100px;
+}
+
+.role-dive-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, var(--dive-surface) 0%, #05070c 72%);
+}
+
+.role-dive-shockwave {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 2px solid var(--dive-primary);
+  box-shadow: 0 0 40px var(--dive-glow), inset 0 0 36px var(--dive-glow);
+  will-change: transform, opacity;
+}
+
+.role-dive-portal-card {
+  position: absolute;
+  border-radius: var(--radius-md);
+  background: radial-gradient(circle at 50% 35%, var(--dive-glow) 0%, var(--dive-surface) 78%);
+  border: 2px solid var(--dive-primary);
+  box-shadow: 0 0 60px var(--dive-glow), inset 0 0 30px var(--dive-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  will-change: transform, opacity;
+}
+
+.role-dive-portal-icon {
+  font-size: 2.8rem;
+  color: var(--dive-primary);
+  filter: drop-shadow(0 0 18px var(--dive-glow));
+}
+
+.role-dive-portal-title {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.role-dive-caption {
+  position: fixed;
+  left: 50%;
+  bottom: 14%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: var(--radius-full);
+  background: rgba(8, 12, 18, 0.85);
+  border: 1px solid var(--dive-primary);
+  box-shadow: 0 0 24px var(--dive-glow);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+
+.role-dive-caption-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dive-primary);
+  box-shadow: 0 0 10px var(--dive-primary);
 }
 
 .profile-checkmark {
@@ -1378,6 +1545,18 @@ img {
   margin-bottom: 18px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding-bottom: 10px;
+  position: relative;
+}
+
+.category-shelf-accent-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-red) 0%, rgba(0, 210, 255, 0.7) 60%, transparent 100%);
+  transform-origin: left center;
+  pointer-events: none;
 }
 
 .category-shelf-title {
@@ -1408,12 +1587,30 @@ img {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  will-change: transform, opacity;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.skill-item-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 25%, rgba(255, 255, 255, 0.06) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
 }
 
 .skill-item-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+  border-color: rgba(229, 9, 20, 0.45);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 16px rgba(229, 9, 20, 0.14);
+}
+
+.skill-item-card:hover::after {
+  transform: translateX(120%);
 }
 
 .skill-icon-box {
@@ -1422,6 +1619,7 @@ img {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  will-change: transform;
 }
 
 .skill-info-box {

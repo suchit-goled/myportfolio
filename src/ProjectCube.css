@@ -1,0 +1,739 @@
+/* ==========================================================================
+   3D PROJECT CUBE & CINEMATIC PROJECT WORLD TRANSITION
+   Preserves the SUCHIT Netflix-inspired dark theme, colors & typography.
+   ========================================================================== */
+
+.projects-streaming-section {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.cube-showcase-root {
+  --cube-width: 460px;
+  --cube-height: 468px;
+  --cube-depth: 230px; /* calc(var(--cube-width) / 2) */
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  padding: 26px 0 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: clip;
+}
+
+@media (max-width: 960px) {
+  .cube-showcase-root {
+    --cube-width: 380px;
+    --cube-height: 458px;
+    --cube-depth: 190px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cube-showcase-root {
+    --cube-width: min(326px, calc(100vw - 36px));
+    --cube-height: 486px;
+    --cube-depth: calc(var(--cube-width) / 2);
+    padding: 16px 0 12px;
+  }
+}
+
+/* Stage wrapper with perspective + floor shadow */
+.cube-stage-row {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  min-height: calc(var(--cube-height) + 74px);
+}
+
+@media (max-width: 768px) {
+  .cube-stage-row {
+    gap: 10px;
+  }
+}
+
+.cube-viewport {
+  position: relative;
+  width: var(--cube-width);
+  height: var(--cube-height);
+  perspective: 1100px;
+  perspective-origin: 50% 48%;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y; /* Allows vertical page scroll while swiping horizontally */
+  outline: none;
+  flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+  .cube-viewport {
+    perspective: 1000px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cube-viewport {
+    perspective: 900px;
+  }
+}
+
+.cube-viewport:focus-visible {
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.72), 0 0 32px rgba(229, 9, 20, 0.25);
+}
+
+.cube-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+/* Separate wrapper for subtle cursor tilt (GSAP quickTo owner) */
+.cube-tilt-rig {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Inner 3D cube volume (GSAP rotateY owner) */
+.cube-volume {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--cube-depth) * -1)) rotateY(0deg);
+  will-change: transform;
+}
+
+/* Realistic ambient floor shadow beneath the cube */
+.cube-floor-shadow {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--cube-width) * 0.92);
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(229, 9, 20, 0.14) 38%,
+    rgba(0, 0, 0, 0) 74%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* Individual cube faces */
+.cube-face {
+  position: absolute;
+  inset: 0;
+  width: var(--cube-width);
+  height: var(--cube-height);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 40px rgba(0, 0, 0, 0.55),
+    0 24px 60px rgba(0, 0, 0, 0.72);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, filter 0.38s ease, opacity 0.35s ease;
+}
+
+.cube-face-front  { transform: rotateY(0deg) translateZ(var(--cube-depth)); }
+.cube-face-right  { transform: rotateY(90deg) translateZ(var(--cube-depth)); }
+.cube-face-back   { transform: rotateY(180deg) translateZ(var(--cube-depth)); }
+.cube-face-left   { transform: rotateY(-90deg) translateZ(var(--cube-depth)); }
+
+/* Top & Bottom structural caps to complete the genuine 3D cube */
+.cube-face-top,
+.cube-face-bottom {
+  position: absolute;
+  left: 0;
+  width: var(--cube-width);
+  height: var(--cube-width);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.cube-face-top {
+  top: calc(var(--cube-width) / -2);
+  background: linear-gradient(145deg, #161824 0%, #0b0d14 60%, #10111a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 45px rgba(229, 9, 20, 0.12);
+  transform: rotateX(90deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cube-top-brand {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  letter-spacing: 0.42em;
+  color: rgba(255, 255, 255, 0.28);
+  text-indent: 0.42em;
+  text-transform: uppercase;
+}
+
+.cube-face-bottom {
+  top: calc(var(--cube-height) - var(--cube-width) / 2);
+  background: radial-gradient(circle at center, #0e1018 0%, #05060b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transform: rotateX(-90deg);
+}
+
+/* Active vs dimmed faces */
+.cube-face.is-active {
+  filter: brightness(1) saturate(1.04);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 28px 65px rgba(0, 0, 0, 0.8),
+    0 0 32px var(--face-glow, rgba(229, 9, 20, 0.22));
+}
+
+.cube-face.is-inactive {
+  filter: brightness(0.42) saturate(0.75);
+}
+
+.cube-face.is-active .cube-face-card:hover {
+  transform: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.cube-face-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  position: relative;
+  cursor: grab;
+}
+
+.cube-viewport:not(.is-dragging) .cube-face.is-active .cube-face-card {
+  cursor: pointer;
+}
+
+.cube-face-card .poster-top-bar {
+  position: relative;
+  z-index: 4;
+  padding: 10px 16px;
+}
+
+.cube-face-artwork {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 158px;
+  overflow: hidden;
+  display: block;
+}
+
+.cube-face-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.cube-face.is-active .cube-face-card:hover .cube-face-img {
+  transform: scale(1.04);
+}
+
+.cube-face-content {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 auto;
+  padding: 14px 18px 16px;
+  background: linear-gradient(180deg, rgba(10, 12, 20, 0.65) 0%, rgba(10, 12, 20, 0.96) 40%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cube-face-title {
+  font-family: var(--font-heading);
+  font-size: 1.78rem;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--text-white);
+  text-transform: uppercase;
+}
+
+.cube-face-desc {
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cube-face-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cube-face-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.cube-explore-btn {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  justify-content: center;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  letter-spacing: 0.3px;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cube-face-actions .poster-circle-btn {
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .cube-face-artwork {
+    min-height: 150px;
+  }
+  .cube-face-artwork .poster-vercel-badge {
+    font-size: 0.62rem;
+    padding: 3px 8px;
+  }
+  .cube-face-content {
+    padding: 12px 14px 14px;
+    gap: 7px;
+  }
+  .cube-face-title {
+    font-size: 1.56rem;
+  }
+  .cube-explore-btn {
+    padding: 9px 10px;
+    font-size: 0.76rem;
+  }
+  .cube-face-actions .poster-circle-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.cube-explore-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(229, 9, 20, 0.45);
+}
+
+/* Left / Right Minimal Navigation Arrows */
+.cube-nav-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(17, 18, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.25s ease;
+  flex-shrink: 0;
+}
+
+.cube-nav-arrow:hover {
+  background: var(--primary-red);
+  border-color: var(--primary-red);
+  transform: scale(1.06);
+  box-shadow: 0 0 22px rgba(229, 9, 20, 0.42);
+}
+
+.cube-nav-arrow:focus-visible {
+  outline: 2px solid var(--primary-red);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .cube-stage-row {
+    padding-bottom: 52px;
+    min-height: calc(var(--cube-height) + 64px);
+  }
+  .cube-floor-shadow {
+    bottom: -14px;
+  }
+  .cube-nav-arrow {
+    position: absolute;
+    top: auto;
+    bottom: 2px;
+    transform: none;
+    width: 38px;
+    height: 38px;
+    background: rgba(17, 18, 28, 0.9);
+  }
+  .cube-nav-arrow:hover {
+    transform: scale(1.06);
+  }
+  .cube-nav-prev {
+    left: calc(50% - 54px);
+  }
+  .cube-nav-next {
+    right: calc(50% - 54px);
+  }
+}
+
+/* Controls strip below cube: indicator + subtle drag hint */
+.cube-controls-footer {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.cube-controls-footer.is-hidden,
+.cube-nav-arrow.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cube-indicator-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cube-indicator-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-dim);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cube-indicator-btn:hover {
+  color: var(--text-white);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.cube-indicator-btn.is-active {
+  background: rgba(229, 9, 20, 0.14);
+  border-color: rgba(229, 9, 20, 0.65);
+  color: var(--text-white);
+}
+
+.cube-indicator-index {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  color: var(--primary-red);
+}
+
+.cube-indicator-bar {
+  position: relative;
+  width: 140px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.cube-indicator-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 25%;
+  background: var(--primary-red);
+  box-shadow: 0 0 10px rgba(229, 9, 20, 0.7);
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cube-drag-hint {
+  font-size: 0.74rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Additional Build row (preserves 5th project Smart Inhaler outside the 4-face cube) */
+.cube-archive-strip {
+  margin-top: 38px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  width: 100%;
+}
+
+.cube-archive-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 14px;
+}
+
+.cube-archive-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 520px);
+  gap: 18px;
+}
+
+.cube-archive-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  min-height: 152px;
+}
+
+.cube-archive-card .poster-artwork-area {
+  width: 175px;
+  min-width: 140px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.cube-archive-card .poster-content-box {
+  padding: 14px 18px;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .cube-archive-card {
+    flex-direction: column;
+  }
+  .cube-archive-card .poster-artwork-area {
+    width: 100%;
+    height: 150px;
+  }
+}
+
+/* ==========================================================================
+   PROJECT-SPECIFIC MOTION IDENTITIES (subtle, professional, GPU-only)
+   ========================================================================== */
+.pmi-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.pmi-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ElectroNova: storefront sheen & minimal frame corners */
+.pmi-store-sheen {
+  position: absolute;
+  inset: -40% auto -40% -50%;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0) 0%,
+    rgba(16, 185, 129, 0.14) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  animation: pmiSheen 5.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes pmiSheen {
+  0%, 15% { transform: translateX(-30%) skewX(-18deg); opacity: 0; }
+  45% { opacity: 1; }
+  75%, 100% { transform: translateX(460%) skewX(-18deg); opacity: 0; }
+}
+
+.pmi-store-corner,
+.pmi-reticle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid rgba(16, 185, 129, 0.52);
+}
+
+.pmi-reticle {
+  border-color: rgba(245, 158, 11, 0.65);
+}
+
+.pmi-tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+.pmi-tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+.pmi-bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+.pmi-br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+/* Product Catalog Generator: OCR scan line */
+.pmi-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0) 0%,
+    rgba(245, 158, 11, 0.85) 50%,
+    rgba(245, 158, 11, 0) 100%
+  );
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+  animation: pmiScan 3.4s ease-in-out infinite;
+}
+
+@keyframes pmiScan {
+  0% { transform: translateY(8px); opacity: 0; }
+  12%, 88% { opacity: 0.9; }
+  50% { transform: translateY(calc(var(--pmi-scan-dist, 195px))); }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+
+.pmi-hero .pmi-scan-line {
+  --pmi-scan-dist: 320px;
+}
+
+/* AI-Powered Smart Bandage: biomedical ECG & sensor pulse ring */
+.pmi-ecg-svg {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  height: 54px;
+  width: 100%;
+  opacity: 0.88;
+}
+
+.pmi-bio-ring {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(229, 9, 20, 0.85);
+  box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.55);
+  animation: pmiPulse 2.1s ease-out infinite;
+}
+
+@keyframes pmiPulse {
+  0% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.55); }
+  70% { box-shadow: 0 0 0 14px rgba(229, 9, 20, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0); }
+}
+
+/* ==========================================================================
+   CINEMATIC PROJECT WORLD PORTAL OVERLAY (GSAP-owned transform)
+   ========================================================================== */
+.world-portal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.world-portal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(16, 18, 28, 0.92) 0%, rgba(8, 9, 16, 0.99) 75%);
+  will-change: opacity;
+}
+
+.world-portal-frame {
+  position: fixed;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.88), 0 0 42px var(--portal-glow, rgba(229, 9, 20, 0.28));
+  background: #080910;
+  transform-origin: center center;
+  will-change: transform, opacity, border-radius;
+}
+
+.world-portal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.world-portal-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(8, 9, 16, 0.35) 0%, rgba(8, 9, 16, 0.82) 100%);
+}
+
+/* Stage 3 masked title reveal in ProjectDetail */
+.detail-title-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: PREFERS REDUCED MOTION & NO CSS 3D FALLBACK
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .cube-volume,
+  .cube-tilt-rig,
+  .cube-indicator-thumb,
+  .cube-face,
+  .cube-face-img {
+    transition: none !important;
+    animation: none !important;
+  }
+  .pmi-layer {
+    display: none !important;
+  }
+}
+
+@supports not (transform-style: preserve-3d) {
+  .cube-volume {
+    transform: none !important;
+  }
+  .cube-face-top,
+  .cube-face-bottom,
+  .cube-floor-shadow {
+    display: none;
+  }
+  .cube-face {
+    transform: none !important;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cube-face.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 2;
+  }
+}

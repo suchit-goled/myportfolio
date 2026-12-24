@@ -69,6 +69,13 @@ export function ProjectTransitionProvider({ children }) {
   const [projectFilter, setProjectFilter] = useState(() => persisted?.projectFilter || "all");
   const [activeProjectId, setActiveProjectId] = useState(() => persisted?.activeProjectId || null);
   const [transitionMode, setTransitionModeState] = useState("none"); // "none" | "forward" | "reverse"
+  const [portalState, setPortalStateRaw] = useState(null);
+  const portalActiveRef = useRef(false);
+
+  const setPortalState = useCallback((next) => {
+    portalActiveRef.current = Boolean(next);
+    setPortalStateRaw(next);
+  }, []);
 
   const pathnameRef = useRef(location.pathname);
   pathnameRef.current = location.pathname;
@@ -79,6 +86,10 @@ export function ProjectTransitionProvider({ children }) {
     setTransitionModeState(mode);
   }, []);
 
+  const clearPortalState = useCallback(() => {
+    setPortalState(null);
+  }, [setPortalState]);
+
   const snapshotRef = useRef({
     scrollY: typeof persisted?.scrollY === "number" ? persisted.scrollY : 0,
     horizontalScrolls: persisted?.horizontalScrolls || {},
@@ -87,8 +98,33 @@ export function ProjectTransitionProvider({ children }) {
     cameFromCard: false,
     scrollToProjectsOnReturn: false,
     projectFilter: persisted?.projectFilter || "all",
-    activeProjectId: persisted?.activeProjectId || null
+    activeProjectId: persisted?.activeProjectId || null,
+    cubeRotationY: typeof persisted?.cubeRotationY === "number" ? persisted.cubeRotationY : 0,
+    cubeFaceIndex: typeof persisted?.cubeFaceIndex === "number" ? persisted.cubeFaceIndex : 0,
+    cubeFaceRect: null,
+    lastCoverSrc: null
   });
+
+  const persistSnapshot = useCallback(() => {
+    writePersistedNavState({
+      scrollY: snapshotRef.current.scrollY,
+      horizontalScrolls: snapshotRef.current.horizontalScrolls,
+      hasSavedHome: snapshotRef.current.hasSavedHome,
+      projectFilter: snapshotRef.current.projectFilter,
+      activeProjectId: snapshotRef.current.activeProjectId,
+      cubeRotationY: snapshotRef.current.cubeRotationY,
+      cubeFaceIndex: snapshotRef.current.cubeFaceIndex
+    });
+  }, []);
+
+  const updateCubeState = useCallback(
+    (rotationY, faceIndex) => {
+      snapshotRef.current.cubeRotationY = rotationY;
+      snapshotRef.current.cubeFaceIndex = faceIndex;
+      persistSnapshot();
+    },
+    [persistSnapshot]
+  );
 
   const lastNavigationRef = useRef({ path: "", time: 0 });
 
@@ -163,7 +199,9 @@ export function ProjectTransitionProvider({ children }) {
         horizontalScrolls,
         hasSavedHome: true,
         projectFilter: snapshotRef.current.projectFilter,
-        activeProjectId: snapshotRef.current.activeProjectId
+        activeProjectId: snapshotRef.current.activeProjectId,
+        cubeRotationY: snapshotRef.current.cubeRotationY,
+        cubeFaceIndex: snapshotRef.current.cubeFaceIndex
       });
     },
     [captureHorizontalScrolls]
@@ -187,7 +225,7 @@ export function ProjectTransitionProvider({ children }) {
   }, []);
 
   const navigateToProject = useCallback(
-    (projectId, event, fromCard = true) => {
+    (projectId, event, fromCard = true, portalOptions = null) => {
       if (event) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
           return;
@@ -202,14 +240,27 @@ export function ProjectTransitionProvider({ children }) {
       }
 
       captureHomeSnapshot(projectId, fromCard);
+
+      if (portalOptions?.originRect) {
+        snapshotRef.current.cubeFaceRect = portalOptions.originRect;
+        snapshotRef.current.lastCoverSrc = portalOptions.coverSrc || null;
+        setPortalState({
+          direction: "forward",
+          projectId,
+          originRect: portalOptions.originRect,
+          coverSrc: portalOptions.coverSrc || null,
+          key: `fwd-${projectId}-${Date.now()}`
+        });
+      }
+
       setTransitionMode("forward");
       navigate(targetPath);
     },
-    [captureHomeSnapshot, isDuplicateNavigation, location.pathname, navigate, setTransitionMode]
+    [captureHomeSnapshot, isDuplicateNavigation, location.pathname, navigate, setTransitionMode, setPortalState]
   );
 
   const navigateBackToHome = useCallback(
-    (projectId) => {
+    (projectId, portalOptions = null) => {
       if (location.pathname === "/" || isDuplicateNavigation("/")) {
         return;
       }
@@ -228,10 +279,20 @@ export function ProjectTransitionProvider({ children }) {
         snapshotRef.current.scrollToProjectsOnReturn = true;
       }
 
+      if (portalOptions?.originRect || snapshotRef.current.cubeFaceRect) {
+        setPortalState({
+          direction: "reverse",
+          projectId: projectId || snapshotRef.current.activeProjectId,
+          originRect: portalOptions?.originRect || null,
+          coverSrc: portalOptions?.coverSrc || snapshotRef.current.lastCoverSrc || null,
+          key: `rev-${projectId || "home"}-${Date.now()}`
+        });
+      }
+
       setTransitionMode("reverse");
       navigate("/");
     },
-    [isDuplicateNavigation, location.pathname, navigate, setTransitionMode]
+    [isDuplicateNavigation, location.pathname, navigate, setTransitionMode, setPortalState]
   );
 
   // Prevent browser native POP scroll restoration from fighting custom restore
@@ -260,6 +321,30 @@ export function ProjectTransitionProvider({ children }) {
     const curr = location.pathname;
     if (prev !== curr) {
       if (prev.startsWith("/project/") && curr === "/") {
+        if (!portalActiveRef.current) {
+          const reduced =
+            typeof window !== "undefined" &&
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!reduced && snapshotRef.current.cubeFaceRect) {
+            const idFromPrev = prev.replace("/project/", "");
+            const heroEl =
+              typeof document !== "undefined"
+                ? document.querySelector(`[data-project-hero="${idFromPrev}"]`)
+                : null;
+            const hr = heroEl?.getBoundingClientRect();
+            const originRect = hr
+              ? { left: hr.left, top: hr.top, width: hr.width, height: hr.height }
+              : null;
+            setPortalState({
+              direction: "reverse",
+              projectId: idFromPrev || snapshotRef.current.activeProjectId,
+              originRect,
+              coverSrc: snapshotRef.current.lastCoverSrc || null,
+              key: `pop-rev-${idFromPrev}-${Date.now()}`
+            });
+          }
+        }
         setTransitionMode("reverse");
       } else if (prev === "/" && curr.startsWith("/project/")) {
         const idFromPath = curr.replace("/project/", "");
@@ -273,7 +358,7 @@ export function ProjectTransitionProvider({ children }) {
       }
       prevPathRef.current = curr;
     }
-  }, [location.pathname, setTransitionMode]);
+  }, [location.pathname, setTransitionMode, setPortalState]);
 
   const value = {
     selectedProfileId,
@@ -283,6 +368,9 @@ export function ProjectTransitionProvider({ children }) {
     activeProjectId,
     transitionMode,
     setTransitionMode,
+    portalState,
+    clearPortalState,
+    updateCubeState,
     snapshotRef,
     captureHomeSnapshot,
     updateLiveHomeScroll,
@@ -313,6 +401,9 @@ export function useProjectTransition() {
     activeProjectId: null,
     transitionMode: "none",
     setTransitionMode: () => {},
+    portalState: null,
+    clearPortalState: () => {},
+    updateCubeState: () => {},
     snapshotRef: {
       current: {
         scrollY: 0,
@@ -320,7 +411,11 @@ export function useProjectTransition() {
         detailScrollY: 0,
         hasSavedHome: false,
         cameFromCard: false,
-        scrollToProjectsOnReturn: false
+        scrollToProjectsOnReturn: false,
+        cubeRotationY: 0,
+        cubeFaceIndex: 0,
+        cubeFaceRect: null,
+        lastCoverSrc: null
       }
     },
     captureHomeSnapshot: () => {},

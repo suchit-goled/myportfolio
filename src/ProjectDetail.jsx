@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 import { motion, useIsPresent, useReducedMotion } from "framer-motion";
 import {
@@ -51,9 +51,10 @@ import Navbar from "./Navbar";
 import Footer from "./Footer";
 import {
   useProjectTransition,
-  setInstantWindowScroll,
-  SHARED_LAYOUT_TRANSITION
+  setInstantWindowScroll
 } from "./ProjectTransitionContext";
+import ProjectMotionIdentity from "./ProjectMotionIdentity";
+import "./ProjectCube.css";
 
 export default function ProjectDetail({ explicitId }) {
   const { projectId } = useParams();
@@ -73,6 +74,7 @@ export default function ProjectDetail({ explicitId }) {
   const [selectedImage, setSelectedImage] = useState(null);
   const [activePreviewIdx, setActivePreviewIdx] = useState(0);
   const [copiedUrl, setCopiedUrl] = useState(false);
+  const heroBannerRef = useRef(null);
 
   // Instant scroll to top synchronously before paint so layoutId hero rect is accurate
   useLayoutEffect(() => {
@@ -96,7 +98,7 @@ export default function ProjectDetail({ explicitId }) {
     if (transitionMode === "forward" && isPresent) {
       const timer = setTimeout(() => {
         setTransitionMode("none");
-      }, 650);
+      }, 950);
       return () => clearTimeout(timer);
     }
   }, [transitionMode, isPresent, setTransitionMode]);
@@ -252,6 +254,27 @@ export default function ProjectDetail({ explicitId }) {
       }
     : { position: "relative", zIndex: 20 };
 
+  const handleBackClick = () => {
+    const heroRect = heroBannerRef.current?.getBoundingClientRect();
+    const coverSrc =
+      project.images && project.images.length > 0
+        ? process.env.PUBLIC_URL + project.images[0].src
+        : null;
+    const originRect = heroRect
+      ? {
+          left: heroRect.left,
+          top: heroRect.top,
+          width: heroRect.width,
+          height: heroRect.height
+        }
+      : null;
+
+    navigateBackToHome(
+      project.id,
+      !prefersReducedMotion && originRect ? { originRect, coverSrc } : null
+    );
+  };
+
   return (
     <div
       className={`project-detail-page ${isExitingDetail ? "detail-exiting" : ""}`}
@@ -283,7 +306,7 @@ export default function ProjectDetail({ explicitId }) {
           <button
             type="button"
             className="back-to-projects-btn"
-            onClick={() => navigateBackToHome(project.id)}
+            onClick={handleBackClick}
           >
             <FaArrowLeft className="back-arrow" />
             <span>Back to Projects</span>
@@ -302,21 +325,66 @@ export default function ProjectDetail({ explicitId }) {
                 <span className="episode-code">{project.episode}</span>
               </div>
 
-              <h1 className="detail-project-title">{project.title}</h1>
+              <h1 className="detail-project-title">
+                <span className="detail-title-mask">
+                  <motion.span
+                    style={{ display: "inline-block" }}
+                    initial={
+                      prefersReducedMotion
+                        ? false
+                        : { clipPath: "inset(0 0 100% 0)", y: 24, opacity: 0 }
+                    }
+                    animate={{
+                      clipPath: isExitingDetail ? "inset(0 0 100% 0)" : "inset(0 0 0% 0)",
+                      y: isExitingDetail ? 12 : 0,
+                      opacity: isExitingDetail ? 0 : 1
+                    }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0.01 }
+                        : isExitingDetail
+                          ? { duration: 0.18, ease: [0.4, 0, 1, 1] }
+                          : { duration: 0.48, delay: baseDelay, ease: [0.22, 1, 0.36, 1] }
+                    }
+                  >
+                    {project.title}
+                  </motion.span>
+                </span>
+              </h1>
 
               <h2 className="detail-project-subtitle">{project.subtitle}</h2>
             </motion.div>
 
-            {/* Step 3: Technology stack badges (above description in visual layout, staggered after description) */}
+            {/* Step 3: Technology stack badges (staggered after description) */}
             <motion.div
               className="detail-badges-row"
-              initial={seqInitial}
-              animate={seqAnimate(2)}
+              initial={prefersReducedMotion ? false : { opacity: 1 }}
+              animate={{ opacity: isExitingDetail ? 0 : 1 }}
+              transition={{ duration: prefersReducedMotion ? 0.01 : 0.22 }}
             >
               {project.badges.map((badge, idx) => (
-                <span key={idx} className="detail-badge-pill">
+                <motion.span
+                  key={idx}
+                  className="detail-badge-pill"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                  animate={{
+                    opacity: isExitingDetail ? 0 : 1,
+                    y: isExitingDetail ? 6 : 0
+                  }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0.01 }
+                      : isExitingDetail
+                        ? { duration: 0.16, ease: [0.4, 0, 1, 1] }
+                        : {
+                            duration: 0.32,
+                            delay: baseDelay + 2 * stepDelay + idx * 0.07,
+                            ease: [0.22, 1, 0.36, 1]
+                          }
+                  }
+                >
                   {badge}
-                </span>
+                </motion.span>
               ))}
             </motion.div>
 
@@ -371,27 +439,40 @@ export default function ProjectDetail({ explicitId }) {
             </motion.div>
           </div>
 
-          {/* Right Column: Shared-Element Hero Banner & Telemetry HUD */}
+          {/* Right Column: Project World Hero Banner & Telemetry HUD */}
           <div className="detail-visual-column">
             <motion.div
-              layoutId={prefersReducedMotion ? undefined : `project-card-${project.id}`}
+              ref={heroBannerRef}
               className="detail-hud-wrapper"
-              transition={prefersReducedMotion ? { duration: 0.01 } : SHARED_LAYOUT_TRANSITION}
+              data-project-hero={project.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+              animate={{ opacity: isExitingDetail ? 0 : 1, scale: isExitingDetail ? 0.95 : 1 }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0.01 }
+                  : isExitingDetail
+                    ? { duration: 0.22, ease: [0.4, 0, 1, 1] }
+                    : { duration: 0.48, delay: cameFromCard ? 0.36 : 0.05, ease: [0.22, 1, 0.36, 1] }
+              }
             >
-              {/* Background Bandage / Circuit Imagery */}
+              {/* Background Imagery */}
               <div className="hud-backdrop-container">
                 {project.images && project.images.length > 0 ? (
-                  <motion.img
-                    layoutId={prefersReducedMotion ? undefined : `project-image-${project.id}`}
+                  <img
                     src={process.env.PUBLIC_URL + project.images[0].src}
                     alt={project.title}
                     className="hud-base-image"
                     loading="eager"
-                    transition={prefersReducedMotion ? { duration: 0.01 } : SHARED_LAYOUT_TRANSITION}
                   />
                 ) : (
                   <div className="hud-circuit-placeholder" />
                 )}
+                <ProjectMotionIdentity
+                  projectId={project.id}
+                  active={!isExitingDetail}
+                  variant="hero"
+                  reducedMotion={Boolean(prefersReducedMotion)}
+                />
                 <motion.div
                   className="hud-overlay-tint"
                   initial={prefersReducedMotion ? false : { opacity: 0 }}
